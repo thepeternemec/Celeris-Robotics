@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" fill="none"><defs>
+<linearGradient id="body" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#fff"/><stop offset=".42" stop-color="#e9eef8"/><stop offset=".7" stop-color="#abbcdc"/><stop offset="1" stop-color="#f3f6ff"/></linearGradient>
+<linearGradient id="side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a8bee6"/><stop offset="1" stop-color="#5975ad"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#253d69"/><stop offset="1" stop-color="#101e3b"/></linearGradient>
+<radialGradient id="ground"><stop stop-color="#a4ffd3" stop-opacity=".2"/><stop offset="1" stop-color="#a4ffd3" stop-opacity="0"/></radialGradient>
+<pattern id="grid" width="42" height="24" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .25 -1 .25 360 385)"><path d="M42 0H0V24" stroke="#b8d3ff" stroke-opacity=".15"/></pattern>
+<filter id="shadow"><feGaussianBlur stdDeviation="13"/></filter></defs>
+<path fill="url(#grid)" d="M0 250h760v390H0z"/><ellipse cx="384" cy="486" rx="320" ry="146" fill="url(#ground)"/>
+<ellipse cx="342" cy="488" rx="145" ry="30" fill="#071a54" opacity=".4" filter="url(#shadow)"/>
+<g stroke="#bad1ff" stroke-opacity=".5"><path d="m94 449 295 91 283-105-300-85-278 99Z" stroke-dasharray="5 8"/><path d="M123 341v99m-8-10 8 10 8-10M123 440l82 25m-11-9 11 9-13 3"/><path d="M393 521v-91" stroke-dasharray="3 7"/></g>
+<!-- work tray -->
+<path d="m475 410 122 34 85-35-122-32-85 33Z" fill="#3561b0" stroke="#8eb1eb"/><path d="m475 410 122 34v34l-122-34v-34Z" fill="#183b7c" stroke="#8eb1eb"/><path d="m597 444 85-35v33l-85 36v-34Z" fill="#244c92" stroke="#8eb1eb"/>
+<path d="m490 412 70-24 104 22-68 25-106-23Z" fill="#163a7c"/>
+<!-- target part -->
+<g id="part"><path d="m530 395 28 8 24-10-28-8-24 10Z" fill="#b9ffdf"/><path d="m530 395 28 8v22l-28-8v-22Z" fill="#6bc79e"/><path d="m558 403 24-10v22l-24 10v-22Z" fill="#8de5bc"/></g>
+<!-- arm base -->
+<path d="m237 455 83-29 85 25v30l-81 31-87-26v-31Z" fill="url(#side)" stroke="#bcd1f6"/><path d="m237 455 83-29 85 25-81 31-87-27Z" fill="url(#body)"/>
+<path d="M279 422v32c0 12 82 12 82-2v-32" fill="url(#dark)"/><ellipse cx="320" cy="420" rx="41" ry="14" fill="#466394"/>
+<path d="M280 355v64c0 17 81 17 81-1v-64" fill="url(#body)"/><ellipse cx="320.5" cy="355" rx="40.5" ry="18" fill="#f1f5ff"/>
+<!-- upper arm -->
+<path d="m291 347-59-107 44-31 70 123c14 27-41 46-55 15Z" fill="url(#body)" stroke="#d7e4ff"/>
+<path d="m291 347-57-106 14 2 65 113" fill="#a9bbdc"/>
+<ellipse cx="317" cy="344" rx="29" ry="31" transform="rotate(-25 317 344)" fill="url(#side)"/>
+<ellipse cx="323" cy="343" rx="22" ry="25" transform="rotate(-25 323 343)" fill="url(#dark)"/>
+<ellipse cx="324" cy="343" rx="12" ry="15" transform="rotate(-25 324 343)" fill="#8ce2b9"/><ellipse cx="324" cy="343" rx="7" ry="9" fill="#1c5472"/>
+<!-- shoulder -->
+<ellipse cx="254" cy="226" rx="39" ry="36" transform="rotate(-30 254 226)" fill="url(#side)"/>
+<ellipse cx="262" cy="222" rx="34" ry="32" transform="rotate(-30 262 222)" fill="url(#body)"/>
+<ellipse cx="268" cy="222" rx="22" ry="24" fill="url(#dark)"/><ellipse cx="269" cy="222" rx="12" ry="14" fill="#688ab8"/>
+<!-- forearm -->
+<path d="m269 200 157-45c27-8 43 39 15 48l-156 44c-24 7-42-38-16-47Z" fill="url(#body)" stroke="#d7e4ff"/>
+<path d="m285 238 146-43 10 8-156 44-9-6" fill="#91a9d2"/>
+<path d="m300 205 100-29" stroke="#9db1d4" stroke-width="2"/>
+<!-- elbow -->
+<ellipse cx="438" cy="179" rx="29" ry="33" transform="rotate(-20 438 179)" fill="url(#side)"/><ellipse cx="447" cy="178" rx="25" ry="29" transform="rotate(-20 447 178)" fill="url(#body)"/><ellipse cx="451" cy="178" rx="15" ry="19" transform="rotate(-20 451 178)" fill="url(#dark)"/><ellipse cx="452" cy="178" rx="6" ry="9" fill="#8ce2b9"/>
+<!-- wrist -->
+<path d="m460 177 53 73-25 23-58-76 30-20Z" fill="url(#body)" stroke="#d7e4ff"/>
+<ellipse cx="501" cy="261" rx="22" ry="21" transform="rotate(-35 501 261)" fill="url(#side)"/>
+<path d="m488 270 18 27 25-20-18-28" fill="url(#dark)"/>
+<!-- gripper -->
+<path d="m510 290 14 21-4 25-9 4-5-7 5-18-10-16 9-9Z" fill="#bed0e9"/><path d="m526 279 17 21 21 6 2 10-7 4-25-10-17-23 9-8Z" fill="#ecf3ff"/>
+<!-- sensor and cable -->
+<path d="m279 247 22 50 5 35" stroke="#11254c" stroke-width="6"/><path d="m289 197 120-37c17-5 34-1 44 14" stroke="#11254c" stroke-width="6"/>
+<path d="m487 246 16-10 13 14-16 11-13-15Z" fill="#132847" stroke="#7294c1"/><circle cx="502" cy="247" r="4" fill="#9dffd1"/>
+<!-- dotted motion path -->
+<path d="M536 337c23 13 27 31 19 45" stroke="#9dffd1" stroke-width="2" stroke-dasharray="4 7"/><path d="m550 376 5 7 8-4" stroke="#9dffd1" stroke-width="2"/>
+<!-- scan target -->
+<g stroke="#9dffd1" stroke-width="1.5"><path d="m509 385-10 4v13m76-31 14 4v12m-90 37v11l16 5m74-28v12l-14 5"/><ellipse cx="552" cy="409" rx="63" ry="21" stroke-dasharray="2 6" opacity=".6"/></g>
+<path d="M165 166h60m-53-7-7 7 7 7M591 230h60v70" stroke="#a8c2f2" opacity=".4"/>
+<circle cx="592" cy="230" r="4" fill="#9dffd1"/><path d="m100 485 53 17m-53-17 32-13" stroke="#9bbff4" opacity=".5"/>
+</svg>

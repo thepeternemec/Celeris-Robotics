@@ -8,3 +8,7 @@ dist/
 /external/robolab/
 /external/cap-x/
 /external/robodojo/
+
+# Local website deployment state and credentials
+/website/.vercel/
+/website/.env*

@@ -1,0 +1,65 @@
+# Celeris Robotics website and pitch
+
+- Public website: https://celeris-robotics.vercel.app/
+- Pitch deck: https://celeris-robotics.vercel.app/pitch
+
+This directory contains the production website, the eleven-slide browser pitch,
+self-hosted fonts, and original SVG diagrams. It is a static site: no build step,
+package installation, application server, database, or API keys are required.
+
+## Run locally
+
+From the repository root:
+
+```sh
+python3 -m http.server 4173 --directory website
+```
+
+Open http://localhost:4173/ and http://localhost:4173/pitch/.
+The pitch supports keyboard navigation, slide selection, speaker notes,
+fullscreen presentation, and printing to PDF.
+
+## Deploy
+
+The existing Vercel project is `celeris-robotics` in the `peter-ee6e` team.
+Use these project settings:
+
+- Git repository: `thepeternemec/Celeris-Robotics`
+- Production branch: `main`
+- Root directory: `website`
+- Framework: Other
+- Build command: none
+- Install command: none
+- Output directory: `.`
+
+`vercel.json` in this directory configures clean URLs and response headers.
+The root directory keeps the research source, scripts, and assets outside the
+public website. Never deploy the repository root as the static output.
+
+For an intentional CLI deployment, first link this directory to that existing
+project and inspect the resolved team and project, then deploy:
+
+```sh
+cd website
+npx vercel link --yes --scope peter-ee6e --project celeris-robotics
+npx vercel project inspect --non-interactive --scope peter-ee6e
+npx vercel deploy --prod --yes --scope peter-ee6e
+```
+
+Do not commit `.vercel/` or `.env*` files created by the CLI.
+
+## Content and data
+
+The pilot brief form creates a local text download. It does not submit inquiries
+or send data to a backend. The pitch's `noindex` metadata is not access control.
+
+The 4.3× motion-time result versus a VLA baseline is user-supplied and scoped to
+one simulated task. It is not attributed to Apple and has not been independently
+reproduced in this website project. Fully on-premises policy processing is the
+user-specified Celeris product positioning. This website does not implement a
+robot runtime or verify its capabilities.
+
+The research source and its Apple attribution remain at the repository root.
+The website's DM Sans and Space Grotesk fonts include their SIL Open Font License
+notices in `assets/`. The robot and workcell SVG illustrations are original
+Celeris website assets; no Odin demonstration footage or credentials are reused.

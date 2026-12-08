@@ -1,3 +1,27 @@
+# Celeris Robotics
+
+Celeris Robotics brings together the AMP research foundation and the Celeris
+public website and browser pitch in one repository.
+
+- **Website:** https://celeris-robotics.vercel.app/
+- **Pitch:** https://celeris-robotics.vercel.app/pitch
+- **Website source and deployment instructions:** [`website/`](website/README.md)
+- **AMP research implementation:** [`src/amp/`](src/amp/)
+- **Research setup and reproducibility:** [`docs/quickstart.md`](docs/quickstart.md)
+
+The Vercel website project uses **`website` as its root directory** and `main`
+as its production branch. The AMP Python research project remains at the
+repository root and is run separately using the upstream instructions below.
+
+## Research attribution
+
+This repository is a fork of [Apple's AMP research](https://github.com/apple-aiml-research/ml-amp).
+The original research code, citation, `LICENSE`, and `ACKNOWLEDGEMENTS` are
+preserved. Celeris Robotics is an independent project with no affiliation with
+or endorsement by Apple. The original research README follows.
+
+---
+
 # On Agentic Manipulation Policies
 
 [![Project Page](https://img.shields.io/badge/Project-Page-green)](https://apple-aiml-research.github.io/ml-amp/)
