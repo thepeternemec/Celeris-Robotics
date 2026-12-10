@@ -77,7 +77,7 @@
     if (!entry.isIntersecting) return;
     entry.target.classList.add('motion-enter'); reveal.unobserve(entry.target);
   }), {threshold:.12});
-  document.querySelectorAll('.section-heading,.workflow,.factory-boundary,.application-stage,.principles-grid,.pilot').forEach(element => reveal.observe(element));
+  document.querySelectorAll('.section-heading,.workflow,.factory-boundary,.principles-grid,.pilot').forEach(element => reveal.observe(element));
   const performance = document.querySelector('.performance');
   if (performance) {
     const observer = new IntersectionObserver(entries => {
@@ -86,9 +86,4 @@
     }, {threshold:.3});
     observer.observe(performance);
   }
-  // Use native enter transitions when supported, without delaying text or focus.
-  const appImage = document.querySelector('#application-illustration');
-  appImage?.addEventListener('load', () => {
-    if (!preference.matches) appImage.animate([{opacity:.35,transform:'scale(.985)'},{opacity:1,transform:'scale(1)'}],{duration:420,easing:'cubic-bezier(.22,1,.36,1)'});
-  });
 })();

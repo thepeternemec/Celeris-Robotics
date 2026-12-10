@@ -100,8 +100,8 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.waitForSelector('[data-render="ready"]');
     await page.locator('.factory-viewport').screenshot({path:path.join(artifacts,'factory-restored.png')});
     assert.ok((await snapshot(page)).triangles>20000);
-    // Menu, application tabs, brief dialog, and pitch remain independent of the new renderer.
-    await page.locator('[data-application="tending"]').click();assert.match(await page.locator('#application-title').textContent(),/machine/);
+    // Menu, use-case cards, brief dialog, and pitch remain independent of the new renderer.
+    assert.equal(await page.locator('.application-use-cases article').count(),3);assert.equal(await page.locator('#application-illustration').count(),0);
     await page.locator('[data-open-brief]').click();assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
     await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(el=>el.open),false);
     await page.goto(url+'/pitch/');assert.equal(await page.locator('.motion-workcell').count()>0,true);
@@ -127,7 +127,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     console.log('Mobile rendering:',await snapshot(mobile));await mobileContext.close();
     assert.deepEqual(errors,[],'No uncaught page exceptions');
     assert.ok(requests.every(request=>request.startsWith(url)),'No remote runtime dependencies');
-    console.log('PASS: responsive rendering, controls, pause/resume, reduced motion, offscreen/visibility/print suspension, GPU restoration, no-JS/no-WebGL/module-failure fallback, application controls, pitch, and mobile animation.');
+    console.log('PASS: responsive rendering, controls, pause/resume, reduced motion, offscreen/visibility/print suspension, GPU restoration, no-JS/no-WebGL/module-failure fallback, use-case cards, pitch, and mobile animation.');
     console.log('Artifacts:',artifacts);
   } catch(error) {
     console.error('Page exceptions:',errors);
