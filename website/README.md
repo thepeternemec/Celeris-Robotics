@@ -71,3 +71,9 @@ free Linear reference on getdesign.md for Celeris’s blue and mint identity.
 `design-tokens.css` contains the exported tokens; `styles.css` defines shared
 components and the browser pitch; `landing.css` defines the landing layout.
 All artwork remains original and is identified as illustrative.
+
+`motion.css` and `motion.js` provide the shared landing/pitch choreography.
+The robot is an original inline SVG with articulated links and an illustrative
+pick-and-place sequence, not a replay of the 4.3× result. It pauses offscreen,
+in background tabs, on user request, and for reduced motion. No animation
+library, remote media, or runtime dependency is used.

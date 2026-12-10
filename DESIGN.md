@@ -261,7 +261,7 @@ Adapted from the free [Linear reference on getdesign.md](https://getdesign.md/li
 
 ## Visual direction
 
-A calm industrial software company. Continuous blue canvas, darker workcell panels, generous editorial spacing, bright legible type, and mint reserved for emphasis, selected states and benchmark data. No atmospheric gradients, floating cards or decorative numbers. Keep the CELERIS ROBOTICS wordmark on one line.
+A calm industrial software company. Continuous blue canvas, darker workcell panels, generous editorial spacing, bright legible type, and mint reserved for emphasis, selected states and benchmark data. A subtle pixel field supports the hero; avoid floating cards or decorative numbers. Keep the CELERIS ROBOTICS wordmark on one line.
 
 ## Typography and layout
 
@@ -269,7 +269,7 @@ Use the self-hosted DM Sans family for headlines and body; Space Grotesk for the
 
 ## Product visuals and motion
 
-Use the original robot and workcell illustrations. Label them as concepts, never live footage. Schematics remain uncropped. Animate only meaningful focus and transitions; do not make the entire robot illustration bob or tilt. Respect reduced motion. Show selected navigation and controls clearly. All buttons and touch targets are at least 44px tall.
+Use the original robot and workcell illustrations. Label them as concepts, never live footage. Schematics remain uncropped. Animate the articulated robot links through an illustrative pick-and-place cycle, with a fixed base, a carried part, task stages and a pause control. Motion is not a replay of the speed benchmark. Use a subtle pixel field and scroll entrances, never whole-image bobbing. Pause offscreen and in hidden tabs. Respect reduced motion. Show selected navigation and controls clearly. All buttons and touch targets are at least 44px tall.
 
 ## Pitch
 

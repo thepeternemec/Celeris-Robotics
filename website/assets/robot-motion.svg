@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 95 665 420" fill="none" role="img" aria-label="Illustrative industrial robot picking a green component and placing it in a tray">
+<defs>
+  <linearGradient id="motion-shell" x1="0" y1="-24" x2="0" y2="24" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".3" stop-color="#edf4ff"/><stop offset=".7" stop-color="#c0cfe5"/><stop offset="1" stop-color="#6c89b3"/></linearGradient>
+  <linearGradient id="motion-base" x1="190" y1="345" x2="290" y2="445" gradientUnits="userSpaceOnUse"><stop stop-color="#f3f7ff"/><stop offset=".5" stop-color="#b9cce9"/><stop offset="1" stop-color="#557ba9"/></linearGradient>
+  <radialGradient id="motion-floor"><stop stop-color="#8fdcb9" stop-opacity=".12"/><stop offset="1" stop-color="#8fdcb9" stop-opacity="0"/></radialGradient>
+  <pattern id="motion-grid" width="44" height="28" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .26 -1 .26 280 340)"><path d="M44 0H0V28" stroke="#9abce9" stroke-opacity=".15"/></pattern>
+  <g id="motion-component"><path d="m-18-8 17-8 20 7-18 9-19-8Z" fill="#d5ffe8"/><path d="m-18-8 19 8v22l-19-8V-8Z" fill="#68bc96"/><path d="M1 0 19-9v22L1 22V0Z" fill="#a2ebc6"/></g>
+</defs>
+<!-- The factory boundary and all motion are illustrative, without telemetry. -->
+<path fill="url(#motion-grid)" d="M0 300h760v240H0z"/>
+<ellipse cx="414" cy="429" rx="327" ry="102" fill="url(#motion-floor)"/>
+<path d="m88 422 237 75 361-106-240-67L88 422Z" stroke="#94b6e2" stroke-opacity=".35" stroke-dasharray="5 8"/>
+<g stroke="#8dadde" stroke-opacity=".4"><path d="M64 175v-43h43m546 0h43v43M64 420v38h43m546 0h43v-38"/><path d="M100 385v50l42 12m-42-12 25-8"/></g>
+<g fill="#a8bede" font-family="DM,Arial,sans-serif" font-size="10" letter-spacing="1"><text x="64" y="113">BOUNDED WORKCELL / CONCEPT</text><text x="70" y="482">X</text><text x="92" y="379">Z</text></g>
+<!-- Source and destination fixtures. -->
+<path d="m385 425 57-19 58 16-57 21-58-18Z" fill="#2a5590" stroke="#7098cb"/><path d="m385 425 58 18v13l-58-18v-13Z" fill="#173c70" stroke="#7098cb"/><path d="m443 443 57-21v13l-57 21v-13Z" fill="#1c457b" stroke="#7098cb"/>
+<path d="m547 397 72-23 75 20-73 26-74-23Z" fill="#2a5590" stroke="#7098cb"/><path d="m547 397 74 23v21l-74-23v-21Z" fill="#173c70" stroke="#7098cb"/><path d="m621 420 73-26v21l-73 26v-21Z" fill="#1c457b" stroke="#7098cb"/>
+<path d="m562 397 55-17 58 15-55 19-58-17Z" fill="#103672" stroke="#8fc5ba" stroke-opacity=".5"/>
+<path d="m584 395 21-7 23 6-22 8-22-7Z" stroke="#b9f4d2" stroke-dasharray="3 4"/>
+<g fill="#a8bede" font-family="DM,Arial,sans-serif" font-size="10" letter-spacing="1"><text x="394" y="483">PICK</text><text x="583" y="467">PLACE</text></g>
+<g data-source-part transform="translate(430 410)"><use href="#motion-component"/></g>
+<g data-placed-part transform="translate(605 391)" opacity="0"><use href="#motion-component"/></g>
+<!-- A fixed pedestal. Only the articulated links and tool move. -->
+<ellipse cx="243" cy="451" rx="96" ry="22" fill="#081e44" opacity=".35"/>
+<path d="m166 421 76-25 78 22v23l-77 28-77-25v-23Z" fill="#6d8bb7" stroke="#a5bedf"/><path d="m166 421 76-25 78 22-77 28-77-25Z" fill="#d6e2f4"/>
+<path d="M202 357v62c0 20 80 20 80 0v-62" fill="url(#motion-base)"/>
+<ellipse cx="242" cy="357" rx="40" ry="16" fill="#edf4ff"/>
+<path d="M219 355v-19c0-14 48-14 48 0v19" fill="#18375f"/>
+<g data-upper-arm transform="translate(250 350) rotate(-60)">
+  <path d="M0-24h190v48H0Z" fill="url(#motion-shell)" stroke="#deebfc"/>
+  <path d="M22-14h141" stroke="#fff" stroke-opacity=".75" stroke-width="2"/><path d="M24 15h138" stroke="#637fa9" stroke-opacity=".6"/>
+  <path d="M18-28h144" stroke="#102e57" stroke-width="7" stroke-linecap="round"/>
+  <circle r="36" fill="#a6bad6" stroke="#eff6ff" stroke-width="2"/><circle r="26" fill="#15325b"/><circle r="15" fill="#6c88b1"/><circle r="9" fill="#b9f4d2"/>
+</g>
+<g data-forearm transform="translate(345 185) rotate(44)">
+  <path d="M0-20h205v40H0Z" fill="url(#motion-shell)" stroke="#deebfc"/>
+  <path d="M26-11h151" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M28 12h148" stroke="#7891b4"/>
+  <circle r="31" fill="#a6bad6" stroke="#eff6ff" stroke-width="2"/><circle r="22" fill="#15325b"/><circle r="12" fill="#b9f4d2"/><circle r="6" fill="#467d86"/>
+</g>
+<g data-tool transform="translate(492 327)">
+  <circle r="24" fill="#c9d8ed" stroke="#eff6ff" stroke-width="2"/><circle r="16" fill="#15325b"/>
+  <path d="M-14 7h28v29h-28V7Z" fill="#17375f" stroke="#7898c2"/><rect x="-18" y="24" width="36" height="15" rx="3" fill="#d2deef"/>
+  <path data-jaw-left d="M-17 37v20h7" stroke="#d7e5f7" stroke-width="6" stroke-linejoin="round"/>
+  <path data-jaw-right d="M17 37v20h-7" stroke="#d7e5f7" stroke-width="6" stroke-linejoin="round"/>
+  <rect x="10" y="7" width="12" height="13" rx="2" fill="#0e294e" stroke="#7898c2"/><circle cx="16" cy="13" r="3" fill="#b9f4d2"/>
+</g>
+<g data-carried-part transform="translate(492 387)" opacity="0"><use href="#motion-component"/></g>
+<path class="robot-route" d="M430 346v-80q0-30 30-30h115q30 0 30 30v64" stroke="#b9f4d2" stroke-width="1.5" stroke-opacity=".45" stroke-dasharray="4 8"/>
+<g class="robot-target" stroke="#b9f4d2" stroke-width="1.4"><path d="m568 378-13 4v13m76-31 13 4v13m-89 29v12l14 5m75-29v12l-14 5"/><ellipse cx="602" cy="399" rx="49" ry="15" stroke-dasharray="2 7" opacity=".5"/></g>
+</svg>
