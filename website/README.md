@@ -119,4 +119,5 @@ of the test's temporary local server; do not combine it with poster regeneration
 
 The shared renderer uses an alpha canvas and a transparent shadow-catching ground
 so the larger model blends into the page. The rear robot has a socket driver
-and an illustrative approach, bolt-tightening, and retract cycle on its own fixture.
+and an illustrative approach, bolt-tightening, and retract cycle on the part placed by the first robot. The rear arm waits until placement and
+primary-arm clearance before approaching the shared fixture.

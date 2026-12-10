@@ -212,7 +212,7 @@ function initializeFactory(host) {
     return {base,pose,tool};
   }
   const primary=robot(-1.35,-.25,1,M.shell,'CELERIS / 06');
-  const secondary=robot(1.65,-1.43,.68,M.secondary,'CELERIS / 02');
+  const secondary=robot(1.65,-1.10,.78,M.secondary,'CELERIS / 02');
 
   // Roller conveyor, with machined end caps, drive motor and bolted support frame.
   const conveyor=group(scene,-.45,0,1.35);
@@ -257,8 +257,7 @@ function initializeFactory(host) {
   part(conveyor,-.82,.89,0);part(conveyor,-1.11,.89,0);
   const carried=part(primary.tool,0,-.47,0);
   const placed=part(scene,1.05,1.055,.58);
-  part(table,0,1.055,-.3);
-  // The rear arm drives a bolt into its own fixture, clear of the front pick/place task.
+  // Both arms share the front fixture: placement first, fastening only after clearance.
   secondary.tool.children.forEach(child=>{child.visible=false;});
   cylinder(secondary.tool,0,-.10,0,.135,.26,M.secondary);
   cylinder(secondary.tool,0,-.24,0,.10,.08,M.steel);
@@ -266,7 +265,7 @@ function initializeFactory(host) {
   cylinder(spindle,0,-.34,0,.055,.18,M.dark);
   cylinder(spindle,0,-.47,0,.038,.10,M.steel);
   box(spindle,.045,-.34,0,.02,.14,.025,M.white);
-  const fastener=group(scene,1.05,1.19,-.02);
+  const fastener=group(placed,0,.145,0);
   cylinder(fastener,0,-.055,0,.028,.13,M.steel);
   const head=mesh(boltGeo,M.steel,fastener);head.scale.set(.065,.04,.065);
   box(fastener,0,.022,0,.06,.003,.012,M.dark);
@@ -315,31 +314,35 @@ function initializeFactory(host) {
 
   const smooth=t=>t*t*(3-2*t);
   const frames=[
-    [0,-.5,1.68,1.35],[.12,-.5,1.68,1.35],[.25,-.5,1.36,1.35],
-    [.32,-.5,1.36,1.35],[.44,-.5,1.92,1.35],[.62,1.05,1.88,.58],
-    [.74,1.05,1.525,.58],[.81,1.05,1.525,.58],[.9,1.05,1.92,.58],[1,-.5,1.68,1.35]
+    [0,-.5,1.68,1.35],[.09,-.5,1.36,1.35],[.13,-.5,1.36,1.35],
+    [.22,-.5,1.92,1.35],[.36,1.05,1.88,.58],[.43,1.05,1.525,.58],
+    [.49,1.05,1.525,.58],[.57,1.05,1.95,.58],[.66,-.5,1.9,1.35],[1,-.5,1.68,1.35]
   ];
+  const fasteningFrames=[
+    [0,1.55,1.9,-.15],[.61,1.55,1.9,-.15],[.70,1.05,2,.58],
+    [.76,1.05,1.6056,.58],[.89,1.05,1.5606,.58],
+    [.94,1.05,2,.58],[1,1.55,1.9,-.15]
+  ];
+  function interpolate(path,t,out) {
+    const index=Math.max(1,path.findIndex(f=>f[0]>=t));
+    const a=path[index-1],b=path[index],p=smooth(THREE.MathUtils.clamp((t-a[0])/(b[0]-a[0]),0,1));
+    return out.set(THREE.MathUtils.lerp(a[1],b[1],p),THREE.MathUtils.lerp(a[2],b[2],p),THREE.MathUtils.lerp(a[3],b[3],p));
+  }
   const point=new THREE.Vector3(),secondaryPoint=new THREE.Vector3();
   function drawPose(t) {
-    let index=frames.findIndex(f=>f[0]>=t);index=Math.max(1,index);
-    const a=frames[index-1],b=frames[index],p=smooth(THREE.MathUtils.clamp((t-a[0])/(b[0]-a[0]),0,1));
-    point.set(THREE.MathUtils.lerp(a[1],b[1],p),THREE.MathUtils.lerp(a[2],b[2],p),THREE.MathUtils.lerp(a[3],b[3],p));
-    const holding=t>=.29&&t<.785;
-    const close=t<.29?THREE.MathUtils.clamp((t-.25)/.04,0,1):t<.75?1:1-THREE.MathUtils.clamp((t-.75)/.04,0,1);
-    primary.pose(point,close);
-    // A deliberate brief crossfade resets inventory for the illustrative loop.
+    const holding=t>=.12&&t<.47;
+    const close=t<.12?THREE.MathUtils.clamp((t-.09)/.03,0,1):t<.445?1:1-THREE.MathUtils.clamp((t-.445)/.025,0,1);
+    primary.pose(interpolate(frames,t,point),close);
     const resetProgress=smooth(THREE.MathUtils.clamp((t-.95)/.05,0,1));
-    fadePart(source,t<.29?1:resetProgress);carried.visible=holding;
-    fadePart(placed,t>=.785?1-resetProgress:0);
-    // Approach, engage, drive the hex bolt down, retract, and reset for the next cycle.
-    const drive=smooth(THREE.MathUtils.clamp((t-.22)/.43,0,1));
-    const lift=t<.18?1-smooth(t/.18):t>.72?smooth(THREE.MathUtils.clamp((t-.72)/.18,0,1)):0;
-    const boltY=1.19-.09*drive;
-    secondary.pose(secondaryPoint.set(1.05,boltY+.354+lift*.48,-.02),1);
-    const turn=drive*Math.PI*16;
-    spindle.rotation.y=turn;fastener.rotation.y=turn;fastener.position.y=boltY;
-    if(t>.94){fastener.position.y=1.19;}
-    const phase=t<.15?'locate':t<.47?'pick':t<.83?'place':'return';
+    fadePart(source,t<.12?1:resetProgress);carried.visible=holding;
+    fadePart(placed,t>=.47?1-resetProgress:0);
+    // Wait until the first arm has released and left, then engage that same part's bolt.
+    secondary.pose(interpolate(fasteningFrames,t,secondaryPoint),1);
+    const drive=smooth(THREE.MathUtils.clamp((t-.76)/.13,0,1));
+    spindle.rotation.y=drive*Math.PI*16;
+    fastener.rotation.y=drive*Math.PI*16;
+    fastener.position.y=.145-.045*drive;
+    const phase=t<.12?'pick':t<.47?'place':t<.61?'clear':t<.76?'engage':t<.89?'tighten':'return';
     host.dataset.phase=phase;
     host.style.setProperty('--cycle-progress',`${(t*100).toFixed(2)}%`);
     scene.updateMatrixWorld();
