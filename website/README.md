@@ -60,17 +60,20 @@ user-specified Celeris product positioning. This website does not implement a
 robot runtime or verify its capabilities.
 
 The research source and its Apple attribution remain at the repository root.
-The website's DM Sans and Space Grotesk fonts include their SIL Open Font License
+The website's self-hosted fonts include their SIL Open Font License
 notices in `assets/`. The robot and workcell SVG illustrations are original
 Celeris website assets; no Odin demonstration footage or credentials are reused.
 
 ## Design system
 
-The shared design specification is [DESIGN.md](../DESIGN.md), adapted from the
-free Linear reference on getdesign.md for Celeris’s blue and mint identity.
-`design-tokens.css` contains the exported tokens; `styles.css` defines shared
+The shared specification is [DESIGN.md](../DESIGN.md), adapted from the supplied
+[Vercel reference](../DESIGN-vercel.md) for a fully black-and-white Celeris site.
+`design-tokens.css` contains the monochrome tokens; `styles.css` defines shared
 components and the browser pitch; `landing.css` defines the landing layout.
-All artwork remains original and is identified as illustrative.
+Geist Sans and Geist Mono are self-hosted variable WOFF2 fonts from Vercel's
+`geist` 1.9.2 package, under the included SIL Open Font License in `assets/`.
+The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
+fills and strokes, with no global grayscale filter.
 
 `motion.css` and `motion.js` provide the shared landing/pitch choreography.
 The robot is an original inline SVG with articulated links and an illustrative
