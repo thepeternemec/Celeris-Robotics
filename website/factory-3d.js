@@ -347,7 +347,7 @@ function initializeFactory(host) {
     play.setAttribute('aria-pressed',String(!paused&&!motionReduced&&!lost));
     play.setAttribute('aria-label',lost?'3D animation unavailable':motionReduced?'Animation disabled by reduced motion preference':paused?'Play workcell animation':'Pause workcell animation');
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
-    host.classList.toggle('motion-running',running());host.closest('.hero').classList.toggle('motion-paused',!running());
+    host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
     if(motionReduced) {elapsed=0;drawPose(0);}
     status.textContent=lost?'STATIC WORKCELL / 3D UNAVAILABLE':motionReduced?'3D WORKCELL / STILL VIEW':paused?'3D WORKCELL / PAUSED':'3D WORKCELL / CONCEPT';
     render();if(running())request=requestAnimationFrame(tick);

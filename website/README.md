@@ -75,8 +75,9 @@ Geist Sans and Geist Mono are self-hosted variable WOFF2 fonts from Vercel's
 The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
 fills and strokes, with no global grayscale filter.
 
-`motion.css` and `motion.js` provide section entrances and the pitch's original
-articulated SVG. The landing hero uses `factory-3d.js` and `factory-3d.css`:
+`motion.css` and `motion.js` provide section entrances. Both the landing hero
+and pitch opening use the shared `factory-3d.js` workcell and `factory-3d.css`;
+`pitch/workcell.css` fits it to the presentation stage:
 
 - Two original industrial manipulators with beveled cast housings, concentric
   joints, fasteners, cable conduits, and a parallel gripper.

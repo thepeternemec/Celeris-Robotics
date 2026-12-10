@@ -1,0 +1,14 @@
+/* Shared landing workcell, fitted to the presentation stage. */
+.pitch-page .factory-scene{margin-top:0;min-width:0}
+.pitch-page .factory-viewport{height:280px}
+.pitch-page .factory-scene .scene-top{padding:12px 16px;font-size:9px}
+.pitch-page .factory-scene .task-prompt{display:flex;align-items:center;border-top:1px solid var(--line);background:white;padding:10px 16px;gap:12px}
+.pitch-page .factory-scene .task-prompt .micro{font-size:9px}
+.pitch-page .factory-scene .task-prompt p{font-size:12px;margin:4px 0 0}
+.pitch-page .factory-scene .prompt-symbol{font-size:24px}
+.pitch-page .factory-scene .scene-play{margin-left:auto}
+.pitch-page .factory-scene .scene-caption{margin:0;border-top:1px solid var(--line);background:white;color:var(--muted);font-size:10px;line-height:1.6;padding:10px 16px}
+.pitch-page .factory-scene .motion-stages{padding:12px 16px}
+@media(max-width:820px){.pitch-page .factory-scene{margin-top:32px}.pitch-page .factory-viewport{height:340px}}
+@media(max-width:540px){.pitch-page .factory-viewport{height:280px}.pitch-page .factory-scene .scene-top{font-size:8px}.pitch-page .factory-scene .motion-stages span{font-size:8px}.pitch-page .factory-scene .scene-caption{font-size:9px}}
+@media print{.pitch-page .factory-scene{margin:0}.pitch-page .factory-viewport{height:72mm}.pitch-page .factory-scene .task-prompt,.pitch-page .factory-scene .motion-stages{display:none}.pitch-page .factory-scene .scene-caption{font-size:7pt}}
