@@ -63,3 +63,11 @@ The research source and its Apple attribution remain at the repository root.
 The website's DM Sans and Space Grotesk fonts include their SIL Open Font License
 notices in `assets/`. The robot and workcell SVG illustrations are original
 Celeris website assets; no Odin demonstration footage or credentials are reused.
+
+## Design system
+
+The shared design specification is [DESIGN.md](../DESIGN.md), adapted from the
+free Linear reference on getdesign.md for Celeris’s blue and mint identity.
+`design-tokens.css` contains the exported tokens; `styles.css` defines shared
+components and the browser pitch; `landing.css` defines the landing layout.
+All artwork remains original and is identified as illustrative.

@@ -17,3 +17,27 @@ const dialog=document.querySelector('#brief-dialog');
 document.querySelectorAll('[data-open-brief]').forEach(b=>b.addEventListener('click',()=>{dialog.showModal();document.body.classList.add('modal-open');}));
 document.querySelector('.close-dialog')?.addEventListener('click',()=>dialog.close());dialog?.addEventListener('close',()=>document.body.classList.remove('modal-open'));dialog?.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});
 document.querySelector('#brief-form')?.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(e.target);const content=`CELERIS ROBOTICS — PILOT BRIEF\nPrepared ${new Date().toISOString().slice(0,10)}\n\nORGANIZATION\n${d.get('organization').trim()}\n\nTASK\n${d.get('task').trim()}\n\nCELL SETUP\n${d.get('setup').trim()}\n\nSUCCESS CRITERIA\n${d.get('success').trim()}\n\nDISCUSSION POINTS\n- Robot and tooling compatibility\n- Data flow and on-premises requirements\n- Safety assessment and operator approval\n- Cycle time, task quality, and recovery tests\n\nPrepared locally. This brief has not been submitted to Celeris.\n`;const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='celeris-pilot-brief.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);e.target.querySelector('.form-status').textContent='Your brief is ready. Keep it for your team’s pilot discussion.';});
+
+// Keep section navigation in step with the reader's position.
+const sectionLinks = [...document.querySelectorAll('#main-nav a[href^="#"]')];
+const navSections = sectionLinks.map(link => document.querySelector(link.hash)).filter(Boolean);
+if ('IntersectionObserver' in window) {
+  const visibleSections = new Set();
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => entry.isIntersecting ? visibleSections.add(entry.target) : visibleSections.delete(entry.target));
+    const active = navSections.find(section => visibleSections.has(section));
+    sectionLinks.forEach(link => {
+      if (active && link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }, { rootMargin: '-15% 0px -35% 0px', threshold: 0 });
+  navSections.forEach(section => observer.observe(section));
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu?.getAttribute('aria-expanded') === 'true') {
+    menu.setAttribute('aria-expanded', 'false');
+    document.querySelector('#main-nav').classList.remove('open');
+    menu.querySelector('span').textContent = '+';
+    menu.focus();
+  }
+});
