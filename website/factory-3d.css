@@ -1,21 +1,21 @@
 /* Minimal shared workcell: the model and a single pause control. */
 .hero-grid{grid-template-columns:.88fr 1.22fr;gap:40px;padding-block:48px 40px}
 .hero-art.factory-scene{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
-.factory-viewport{position:relative;height:480px;isolation:isolate;overflow:hidden;background:transparent}
+.factory-viewport{position:relative;height:520px;isolation:isolate;overflow:hidden;background:transparent}
 .factory-canvas,.factory-fallback{display:block;width:100%;height:100%;position:absolute;inset:0}
 .factory-canvas{opacity:0;cursor:grab;touch-action:pan-y;transition:opacity .3s}
 .factory-canvas.is-dragging{cursor:grabbing}
 .factory-canvas:focus-visible{outline:2px solid #171717;outline-offset:-4px}
-.factory-fallback{object-fit:contain;pointer-events:none}
+.factory-fallback{object-fit:contain;pointer-events:none;filter:brightness(1.08);mix-blend-mode:multiply}
 [data-render="ready"] .factory-canvas{opacity:1}
 [data-render="ready"] .factory-fallback{visibility:hidden}
 [data-render="fallback"] .factory-canvas{visibility:hidden}
 .factory-scene .scene-play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;background:#ffffffb3;border:1px solid #17171712;border-radius:50%;z-index:2;backdrop-filter:blur(8px)}
 .factory-scene .scene-play:hover:not(:disabled){background:#fff;border-color:#17171755}
 .factory-scene .scene-play:disabled{display:none}
-@media(min-width:1500px){.factory-viewport{height:520px}}
-@media(min-width:821px) and (max-width:1100px){.hero-grid{grid-template-columns:.9fr 1.15fr;gap:28px}.factory-viewport{height:420px}}
+@media(min-width:1500px){.factory-viewport{height:560px}}
+@media(min-width:821px) and (max-width:1100px){.hero-grid{grid-template-columns:.9fr 1.15fr;gap:28px}.factory-viewport{height:460px}}
 @media(max-width:820px){.hero-grid{display:block;padding-block:48px 40px}.factory-scene{margin-top:24px}.factory-viewport{height:440px}}
-@media(max-width:600px){.hero-grid{padding-block:40px 32px}.factory-viewport{height:340px}}
+@media(max-width:600px){.hero-grid{padding-block:40px 32px}.factory-viewport{height:360px}}
 @media(prefers-reduced-motion:reduce){.factory-canvas{transition:none}}
 @media print{.factory-canvas{display:none!important}.factory-fallback{visibility:visible!important}.factory-scene .scene-play{display:none}.factory-viewport{height:90mm}}

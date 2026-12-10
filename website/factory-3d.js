@@ -19,7 +19,7 @@ function initializeFactory(host) {
   // Cache media state from events, rather than querying live MQL getters in every animation frame.
   let motionReduced = reduced.matches, printing = print.matches;
   const compact = matchMedia('(max-width: 600px)').matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'low-power' });
   renderer.setPixelRatio(Math.min(devicePixelRatio, compact ? 1.5 : 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -27,10 +27,10 @@ function initializeFactory(host) {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.12;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color('#f2f2f0');
-  scene.fog = new THREE.Fog('#f2f2f0', 16, 34);
+  scene.background = null;
+  renderer.setClearColor(0x000000, 0);
   const camera = new THREE.PerspectiveCamera(34, 1, .1, 60);
-  const target = new THREE.Vector3(0, .65, .1);
+  const target = new THREE.Vector3(0, .5, .1);
   let azimuth = -.52, elevation = .43, distance = 10.8;
   function cameraPose() {
     camera.position.set(target.x + Math.sin(azimuth) * Math.cos(elevation) * distance,
@@ -152,7 +152,7 @@ function initializeFactory(host) {
   // Raised production-cell deck, expansion joints, base plates and fasteners.
   box(scene,0,-.13,0,6.2,.26,4.7,M.floor);
   box(scene,0,-.28,0,6.06,.08,4.56,M.dark);
-  const ground=mesh(new THREE.PlaneGeometry(200,200),material('#efefed',0,.95),scene,0,-.33,0);ground.rotation.x=-Math.PI/2;
+  const ground=mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.12}),scene,0,-.33,0);ground.rotation.x=-Math.PI/2;
   const grid=new THREE.GridHelper(6,12,'#a0a39e','#b0b2ac');grid.position.y=.004;grid.scale.z=.76;grid.material.transparent=true;grid.material.opacity=.4;scene.add(grid);
   for(const z of [-2.17,2.17])box(scene,0,.012,z,5.88,.018,.055,M.white);
   for(const x of [-2.92,2.92])box(scene,x,.012,0,.055,.018,4.36,M.white);
@@ -258,6 +258,19 @@ function initializeFactory(host) {
   const carried=part(primary.tool,0,-.47,0);
   const placed=part(scene,1.05,1.055,.58);
   part(table,0,1.055,-.3);
+  // The rear arm drives a bolt into its own fixture, clear of the front pick/place task.
+  secondary.tool.children.forEach(child=>{child.visible=false;});
+  cylinder(secondary.tool,0,-.10,0,.135,.26,M.secondary);
+  cylinder(secondary.tool,0,-.24,0,.10,.08,M.steel);
+  const spindle=group(secondary.tool);
+  cylinder(spindle,0,-.34,0,.055,.18,M.dark);
+  cylinder(spindle,0,-.47,0,.038,.10,M.steel);
+  box(spindle,.045,-.34,0,.02,.14,.025,M.white);
+  const fastener=group(scene,1.05,1.19,-.02);
+  cylinder(fastener,0,-.055,0,.028,.13,M.steel);
+  const head=mesh(boltGeo,M.steel,fastener);head.scale.set(.065,.04,.065);
+  box(fastener,0,.022,0,.06,.003,.012,M.dark);
+  box(fastener,0,.022,0,.012,.003,.06,M.dark);
   for(const item of [source,placed])item.traverse(node=>{if(node.material){node.material=node.material.clone();node.material.transparent=true;}});
   function fadePart(item,opacity) {
     item.visible=opacity>0;
@@ -285,7 +298,7 @@ function initializeFactory(host) {
 
   // Batch static factory hardware by geometry/material; keep articulated links independent.
   scene.updateMatrixWorld(true);
-  const dynamicRoots=new Set([primary.base,secondary.base,source,placed]);
+  const dynamicRoots=new Set([primary.base,secondary.base,source,placed,fastener]);
   const batches=new Map();
   scene.traverse(node=>{
     if(!node.isMesh||node.isInstancedMesh||![boxGeo,cylinderGeo,boltGeo].includes(node.geometry))return;
@@ -318,9 +331,14 @@ function initializeFactory(host) {
     const resetProgress=smooth(THREE.MathUtils.clamp((t-.95)/.05,0,1));
     fadePart(source,t<.29?1:resetProgress);carried.visible=holding;
     fadePart(placed,t>=.785?1-resetProgress:0);
-    // A second arm performs a small inspection sweep over its own fixture, not a mirrored loop.
-    const sweep=Math.sin(t*Math.PI*2);
-    secondary.pose(secondaryPoint.set(1.05+sweep*.17,1.39+Math.cos(t*Math.PI*2)*.06,-.02),.3);
+    // Approach, engage, drive the hex bolt down, retract, and reset for the next cycle.
+    const drive=smooth(THREE.MathUtils.clamp((t-.22)/.43,0,1));
+    const lift=t<.18?1-smooth(t/.18):t>.72?smooth(THREE.MathUtils.clamp((t-.72)/.18,0,1)):0;
+    const boltY=1.19-.09*drive;
+    secondary.pose(secondaryPoint.set(1.05,boltY+.354+lift*.48,-.02),1);
+    const turn=drive*Math.PI*16;
+    spindle.rotation.y=turn;fastener.rotation.y=turn;fastener.position.y=boltY;
+    if(t>.94){fastener.position.y=1.19;}
     const phase=t<.15?'locate':t<.47?'pick':t<.83?'place':'return';
     host.dataset.phase=phase;
     host.style.setProperty('--cycle-progress',`${(t*100).toFixed(2)}%`);
@@ -352,7 +370,7 @@ function initializeFactory(host) {
     const {width,height}=viewport.getBoundingClientRect();if(!width||!height)return;
     renderer.setSize(width,height,false);camera.aspect=width/height;
     // Fit the complete cell on narrow screens rather than clipping the robots.
-    distance=Math.max(10.8,13.4/camera.aspect);camera.updateProjectionMatrix();render();
+    distance=Math.max(9.7,11.6/camera.aspect);camera.updateProjectionMatrix();render();
   }
   play.addEventListener('click',()=>{paused=!paused;sync();});
   const renderInteraction=()=>{if(!running())render();};

@@ -116,3 +116,7 @@ matching browser are available normally. `ARTIFACTS_DIR` selects screenshot
 output. `UPDATE_FACTORY_POSTER=1` deliberately regenerates the fallback PNG
 from the reduced-motion desktop view. `SITE_URL` targets a deployed site instead
 of the test's temporary local server; do not combine it with poster regeneration.
+
+The shared renderer uses an alpha canvas and a transparent shadow-catching ground
+so the larger model blends into the page. The rear robot has a socket driver
+and an illustrative approach, bolt-tightening, and retract cycle on its own fixture.

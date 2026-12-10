@@ -1,6 +1,6 @@
 /* The same unframed workcell, fitted to the presentation stage. */
 .pitch-page .slide-robot.factory-scene{margin-top:0;min-width:0;background:transparent;border:0;border-radius:0;overflow:visible}
-.pitch-page .factory-viewport{height:380px}
+.pitch-page .factory-viewport{height:420px}
 @media(max-width:820px){.pitch-page .factory-scene{margin-top:24px}.pitch-page .factory-viewport{height:340px}}
-@media(max-width:540px){.pitch-page .factory-viewport{height:300px}}
+@media(max-width:540px){.pitch-page .factory-viewport{height:340px}}
 @media print{.pitch-page .factory-scene{margin:0}.pitch-page .factory-viewport{height:80mm}}
