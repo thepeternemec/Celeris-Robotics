@@ -16,7 +16,7 @@ Center the landing page in a 1200px container with comfortable responsive gutter
 
 ## Robot visuals and motion
 
-Retain the original articulated workcell and pick-and-place sequence, now in silver, charcoal and black. The component being moved is dark, not green. The pedestal stays fixed; the arm links, tool and component articulate through the cycle. Label the sequence as illustrative, not a recording of the 4.3× benchmark. Keep the pause control, offscreen and background-tab suspension, print suspension and static reduced-motion mode. Use only a faint neutral pixel/grid field around the hero. Scroll entrances and task transitions remain restrained. Schematics remain uncropped.
+The landing hero uses a real-time 3D industrial cell in silver, graphite and black: two original factory manipulators, machined rotary joints, cast housings, service cables, a parallel gripper, roller conveyor and fixture table. Use physically based materials, soft shadows and locally generated reflections, not branded robot models or remote imagery. The component being moved is dark, not green. Pedestals stay fixed; the links, wrist and gripper articulate through a pick-and-place cycle. Keep workpiece orientation continuous at handoffs and use a brief inventory crossfade for loop reset. Label the sequence as illustrative, not footage of the 4.3× benchmark. Keep pointer/keyboard view controls, pause, offscreen and background-tab suspension, print suspension, static reduced-motion mode and a rendered-image fallback. The pitch retains its original articulated SVG. Use only a faint neutral pixel/grid field around the hero. Scroll entrances and task transitions remain restrained. Schematics remain uncropped.
 
 ## Pitch and content
 

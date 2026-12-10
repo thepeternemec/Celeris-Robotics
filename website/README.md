@@ -4,7 +4,7 @@
 - Pitch deck: https://celeris-robotics.vercel.app/pitch
 
 This directory contains the production website, the eleven-slide browser pitch,
-self-hosted fonts, and original SVG diagrams. It is a static site: no build step,
+self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,
 package installation, application server, database, or API keys are required.
 
 ## Run locally
@@ -75,8 +75,41 @@ Geist Sans and Geist Mono are self-hosted variable WOFF2 fonts from Vercel's
 The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
 fills and strokes, with no global grayscale filter.
 
-`motion.css` and `motion.js` provide the shared landing/pitch choreography.
-The robot is an original inline SVG with articulated links and an illustrative
-pick-and-place sequence, not a replay of the 4.3× result. It pauses offscreen,
-in background tabs, on user request, and for reduced motion. No animation
-library, remote media, or runtime dependency is used.
+`motion.css` and `motion.js` provide section entrances and the pitch's original
+articulated SVG. The landing hero uses `factory-3d.js` and `factory-3d.css`:
+
+- Two original industrial manipulators with beveled cast housings, concentric
+  joints, fasteners, cable conduits, and a parallel gripper.
+- A roller conveyor, drilled fixture table, local control cabinet, and rear guard.
+- Inverse-kinematic pick/place choreography with wrist orientation compensation.
+  The final inventory crossfade intentionally resets this illustrative loop.
+- Physically based silver/graphite materials, locally generated environment
+  reflections, and soft shadows. No robot brand or hardware compatibility implied.
+- Pointer drag and arrow-key rotation, Home/reset view, and play/pause controls.
+- Offscreen, background-tab, print, and reduced-motion suspension. Reduced motion
+  renders a still view; explicit camera interaction remains available.
+- Instanced static hardware, capped pixel ratio/shadows, and a 30fps mobile cap.
+- An original rendered PNG fallback for no JavaScript, unavailable WebGL, failed
+  module loading, context loss, and print. Environment lighting is rebuilt after
+  WebGL context restoration.
+
+Three.js r170 is vendored in `assets/three.module.min.js` under its included
+`Three.js-LICENSE.txt` (MIT). No CDN, external textures, runtime network services,
+or model downloads are used. The workcell is a visualization, not a validated
+robot simulation, live telemetry, or footage of the 4.3× benchmark.
+
+## Browser regression checks
+
+From the repository root, with Playwright installed outside the production site:
+
+```sh
+PLAYWRIGHT_PATH=/absolute/path/to/playwright \
+CHROMIUM_PATH=/absolute/path/to/chromium \
+node tests/website-factory.cjs
+```
+
+`PLAYWRIGHT_PATH` and `CHROMIUM_PATH` can be omitted when the package and its
+matching browser are available normally. `ARTIFACTS_DIR` selects screenshot
+output. `UPDATE_FACTORY_POSTER=1` deliberately regenerates the fallback PNG
+from the reduced-motion desktop view. `SITE_URL` targets a deployed site instead
+of the test's temporary local server; do not combine it with poster regeneration.
