@@ -83,10 +83,12 @@ and pitch opening use the shared `factory-3d.js` workcell and `factory-3d.css`;
   joints, fasteners, cable conduits, and a parallel gripper.
 - A roller conveyor, drilled fixture table, local control cabinet, and rear guard.
 - Inverse-kinematic pick/place choreography with wrist orientation compensation.
+  The illustrative cycle runs in 2.4 seconds (5× the original animation speed).
   The final inventory crossfade intentionally resets this illustrative loop.
 - Physically based silver/graphite materials, locally generated environment
   reflections, and soft shadows. No robot brand or hardware compatibility implied.
-- Pointer drag and arrow-key rotation, Home/reset view, and play/pause controls.
+- Pointer drag and arrow-key rotation, Home to reset the view, and a compact pause control.
+- Minimal unframed presentation without labels, task panels, or stage indicators.
 - Offscreen, background-tab, print, and reduced-motion suspension. Reduced motion
   renders a still view; explicit camera interaction remains available.
 - Instanced static hardware, capped pixel ratio/shadows, and a 30fps mobile cap.

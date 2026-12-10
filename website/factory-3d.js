@@ -6,7 +6,6 @@ if (host) {
   try { initializeFactory(host); }
   catch (error) {
     host.dataset.render = 'fallback';
-    host.querySelector('[data-factory-status]').textContent = 'STATIC WORKCELL / 3D UNAVAILABLE';
     console.warn('The 3D workcell is unavailable; showing the static illustration.', error);
   }
 }
@@ -15,8 +14,6 @@ function initializeFactory(host) {
   const canvas = host.querySelector('canvas');
   const viewport = host.querySelector('.factory-viewport');
   const play = host.querySelector('.scene-play');
-  const reset = host.querySelector('[data-reset-view]');
-  const status = host.querySelector('[data-factory-status]');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const print = matchMedia('print');
   // Cache media state from events, rather than querying live MQL getters in every animation frame.
@@ -317,7 +314,7 @@ function initializeFactory(host) {
     const holding=t>=.29&&t<.785;
     const close=t<.29?THREE.MathUtils.clamp((t-.25)/.04,0,1):t<.75?1:1-THREE.MathUtils.clamp((t-.75)/.04,0,1);
     primary.pose(point,close);
-    // A deliberate half-second crossfade resets inventory for the illustrative loop.
+    // A deliberate brief crossfade resets inventory for the illustrative loop.
     const resetProgress=smooth(THREE.MathUtils.clamp((t-.95)/.05,0,1));
     fadePart(source,t<.29?1:resetProgress);carried.visible=holding;
     fadePart(placed,t>=.785?1-resetProgress:0);
@@ -339,7 +336,7 @@ function initializeFactory(host) {
     request=0;if(!running())return;
     if(compact&&last&&time-last<1000/30){request=requestAnimationFrame(tick);return;}
     if(last)elapsed+=Math.min(time-last,80);last=time;
-    drawPose((elapsed%12000)/12000);render();request=requestAnimationFrame(tick);
+    drawPose((elapsed%2400)/2400);render();request=requestAnimationFrame(tick);
   }
   function sync() {
     cancelAnimationFrame(request);request=0;last=0;
@@ -349,7 +346,6 @@ function initializeFactory(host) {
     play.innerHTML=paused||motionReduced||lost?playIcon:pauseIcon;
     host.classList.toggle('motion-running',running());host.closest('.hero')?.classList.toggle('motion-paused',!running());
     if(motionReduced) {elapsed=0;drawPose(0);}
-    status.textContent=lost?'STATIC WORKCELL / 3D UNAVAILABLE':motionReduced?'3D WORKCELL / STILL VIEW':paused?'3D WORKCELL / PAUSED':'3D WORKCELL / CONCEPT';
     render();if(running())request=requestAnimationFrame(tick);
   }
   function resize() {
@@ -360,7 +356,6 @@ function initializeFactory(host) {
   }
   play.addEventListener('click',()=>{paused=!paused;sync();});
   const renderInteraction=()=>{if(!running())render();};
-  reset.addEventListener('click',()=>{azimuth=-.52;elevation=.43;renderInteraction();});
   let drag=null;
   canvas.addEventListener('pointerdown',event=>{if(event.button!==0||lost)return;drag={x:event.clientX,y:event.clientY,azimuth,elevation};canvas.setPointerCapture(event.pointerId);canvas.classList.add('is-dragging');});
   canvas.addEventListener('pointermove',event=>{if(!drag)return;azimuth=THREE.MathUtils.clamp(drag.azimuth-(event.clientX-drag.x)*.006,-1.3,1.3);elevation=THREE.MathUtils.clamp(drag.elevation+(event.clientY-drag.y)*.004,.22,.9);renderInteraction();});
@@ -371,11 +366,11 @@ function initializeFactory(host) {
     event.preventDefault();if(event.key==='Home'){azimuth=-.52;elevation=.43;}
     else {azimuth=THREE.MathUtils.clamp(azimuth+(event.key==='ArrowLeft'?.1:event.key==='ArrowRight'?-.1:0),-1.3,1.3);elevation=THREE.MathUtils.clamp(elevation+(event.key==='ArrowUp'?.07:event.key==='ArrowDown'?-.07:0),.22,.9);}renderInteraction();
   });
-  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;host.dataset.render='fallback';reset.disabled=true;sync();});
+  canvas.addEventListener('webglcontextlost',event=>{event.preventDefault();lost=true;host.dataset.render='fallback';sync();});
   canvas.addEventListener('webglcontextrestored',()=>{
     try {
       environment.dispose();environment=buildEnvironment();scene.environment=environment.texture;
-      lost=false;reset.disabled=false;resize();sync();host.dataset.render='ready';
+      lost=false;resize();sync();host.dataset.render='ready';
     } catch(error) {lost=true;host.dataset.render='fallback';sync();console.warn('3D restoration unavailable; keeping static workcell.',error);}
   });
   const visibility=new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync();},{threshold:.02});visibility.observe(host);
@@ -383,7 +378,7 @@ function initializeFactory(host) {
   const onReducedMotion=event=>{motionReduced=event.matches;sync();};
   const onPrint=event=>{printing=event.matches;sync();};
   document.addEventListener('visibilitychange',sync);reduced.addEventListener('change',onReducedMotion);print.addEventListener('change',onPrint);
-  drawPose(0);resize();render();host.dataset.render='ready';reset.disabled=false;sync();
+  drawPose(0);resize();render();host.dataset.render='ready';sync();
   // Expose read-only rendering facts for smoke tests, not production telemetry.
   host.factorySnapshot=()=>({phase:host.dataset.phase,elapsed,paused,running:running(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,azimuth,elevation,geometries:renderer.info.memory.geometries});
   window.addEventListener('pagehide',event=>{
