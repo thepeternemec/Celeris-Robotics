@@ -7,6 +7,14 @@ This directory contains the production website, the eleven-slide browser pitch,
 self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,
 package installation, application server, database, or API keys are required.
 
+The landing page borrows the public composio.dev information architecture and
+direct, benefit-led copy style: an announcement bar, a product-led hero, a
+six-step workflow demo, a cell-integration strip, three proof cards, a shared
+workflow panel, a readable-policy build section, a factory architecture, a
+governance grid, a long FAQ, a closing pilot CTA, and a multi-column footer.
+No Composio copy, branding, logos, screenshots, or other assets are used. The
+AMP1 positioning, validation stage, and all claims remain Celeris-specific.
+
 ## Run locally
 
 From the repository root:
@@ -59,6 +67,14 @@ reproduced in this website project. Fully on-premises policy processing is the
 user-specified Celeris product positioning. This website does not implement a
 robot runtime or verify its capabilities.
 
+The landing page must not invent customers, logos, funding, certifications,
+robot-brand compatibility, pilot durations, or telemetry. The shared-workflow
+panel is labelled as proposed, the permission panel as an illustrative policy
+boundary, and the governance grid as proposed pilot controls. The six-step
+workflow is a product concept, not a shipped console. The 3D scene remains
+labelled illustrative, not footage of the 4.3× result. The pilot brief downloads
+locally and is not submitted.
+
 The research source and its Apple attribution remain at the repository root.
 The website's self-hosted fonts include their SIL Open Font License
 notices in `assets/`. The robot and workcell SVG illustrations are original
@@ -77,7 +93,10 @@ fallbacks. Code samples use the system monospace font.
 The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
 fills and strokes, with no global grayscale filter.
 
-`motion.css` and `motion.js` provide section entrances. Both the landing hero
+`story.css` and `story.js` style and enhance the added content sections,
+including the six-step workflow, integration cards, proof cards, shared
+workflow panel, on-premises boundary, build section, governance grid, final
+CTA, and footer. `motion.css` and `motion.js` provide section entrances. Both the landing hero
 and pitch opening use the shared `factory-3d.js` workcell and `factory-3d.css`;
 `pitch/workcell.css` fits it to the presentation stage:
 
@@ -111,7 +130,15 @@ From the repository root, with Playwright installed outside the production site:
 PLAYWRIGHT_PATH=/absolute/path/to/playwright \
 CHROMIUM_PATH=/absolute/path/to/chromium \
 node tests/website-factory.cjs
+
+PLAYWRIGHT_PATH=/absolute/path/to/playwright \
+CHROMIUM_PATH=/absolute/path/to/chromium \
+node tests/website-landing.cjs
 ```
+
+The landing suite checks the six workflow steps, keyboard navigation, policy
+copy, 3D controls, responsive widths, mobile navigation, reduced motion, the
+no-JavaScript navigation fallback, and the static workcell fallback.
 
 `PLAYWRIGHT_PATH` and `CHROMIUM_PATH` can be omitted when the package and its
 matching browser are available normally. `ARTIFACTS_DIR` selects screenshot

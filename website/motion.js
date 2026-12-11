@@ -77,7 +77,7 @@
     if (!entry.isIntersecting) return;
     entry.target.classList.add('motion-enter'); reveal.unobserve(entry.target);
   }), {threshold:.12});
-  document.querySelectorAll('.section-heading,.workflow,.factory-boundary,.principles-grid,.pilot').forEach(element => reveal.observe(element));
+  document.querySelectorAll('.section-heading,.workflow,.factory-boundary,.cx-integration-grid,.cx-feature-grid,.cx-shared-panel,.cx-security-grid,.cx-build-grid,.cx-code-window,.cx-governance-grid,.cx-final-inner').forEach(element => reveal.observe(element));
   const performance = document.querySelector('.performance');
   if (performance) {
     const observer = new IntersectionObserver(entries => {

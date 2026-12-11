@@ -51,8 +51,13 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
       await page.locator('.factory-scene').scrollIntoViewIfNeeded();
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
       const size=await page.locator('.factory-canvas').boundingBox();assert.ok(size.width>240&&size.height>250);
-      for (const button of ['.factory-reset','.factory-scene .scene-play']) {
-        const box=await page.locator(button).boundingBox();assert.ok(box.width>=44&&box.height>=44,'44px touch target');
+      for (const button of ['.factory-scene .scene-play']) {
+        const control=page.locator(button);
+        // Reduced motion intentionally hides the pause control; the landing suite
+        // checks its 44px target in the default motion mode.
+        if (await control.isVisible()) {
+          const box=await control.boundingBox();assert.ok(box.width>=44&&box.height>=44,'44px touch target');
+        }
       }
       if(width===390)await page.screenshot({path:path.join(artifacts,'factory-mobile.png')});
     }
@@ -73,7 +78,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down();
     await page.mouse.move(box.x+box.width/2+45,box.y+box.height/2+20,{steps:5});await page.mouse.up();
     assert.notEqual((await snapshot(page)).azimuth,-.52);
-    await page.locator('.factory-reset').click();assert.equal((await snapshot(page)).azimuth,-.52);
+    await page.locator('.factory-canvas').focus();await page.keyboard.press('Home');assert.equal((await snapshot(page)).azimuth,-.52);
     await page.locator('.factory-scene .scene-play').click();
     await page.waitForFunction(()=>document.querySelector('[data-factory-scene]').factorySnapshot().running);
     await page.locator('footer').scrollIntoViewIfNeeded();
@@ -102,16 +107,16 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
     assert.ok((await snapshot(page)).triangles>20000);
     // Menu, use-case cards, brief dialog, and pitch remain independent of the new renderer.
     assert.equal(await page.locator('.application-use-cases article').count(),3);assert.equal(await page.locator('#application-illustration').count(),0);
-    await page.locator('[data-open-brief]').click();assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
+    await page.locator('[data-open-brief]').first().click();assert.equal(await page.locator('dialog').evaluate(el=>el.open),true);
     await page.keyboard.press('Escape');assert.equal(await page.locator('dialog').evaluate(el=>el.open),false);
-    await page.goto(url+'/pitch/');assert.equal(await page.locator('.motion-workcell').count()>0,true);
+    await page.goto(url+'/pitch/');assert.equal(await page.locator('.pitch-page .factory-scene').count()>0,true);
     await page.keyboard.press('ArrowRight');assert.ok((await page.locator('.slide:not([hidden])').count())>=1);
     await context.close();
 
     for (const mode of ['no-js','no-webgl','module-failure']) {
       const fallbackContext=await browser.newContext({viewport:{width:390,height:1000},javaScriptEnabled:mode!=='no-js'});
       if(mode==='no-webgl')await fallbackContext.addInitScript(()=>{const original=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return /webgl/.test(type)?null:original.call(this,type,...args);};});
-      if(mode==='module-failure')await fallbackContext.route('**/factory-3d.js',route=>route.abort());
+      if(mode==='module-failure')await fallbackContext.route('**/factory-3d.js*',route=>route.abort());
       const fallback=await fallbackContext.newPage();await fallback.goto(url);
       await fallback.locator('.factory-scene').scrollIntoViewIfNeeded();
       assert.equal(await fallback.locator('[data-factory-scene]').getAttribute('data-render'),'fallback');

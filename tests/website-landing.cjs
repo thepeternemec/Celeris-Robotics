@@ -1,0 +1,122 @@
+/* Landing-page content, workflow, and responsive checks.
+ * PLAYWRIGHT_PATH=/absolute/path/to/playwright CHROMIUM_PATH=/absolute/path/to/chrome \
+ * node tests/website-landing.cjs
+ */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const http = require('node:http');
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+const root = path.resolve(__dirname, '../website');
+const artifacts = path.resolve(process.env.ARTIFACTS_DIR || path.join(require('node:os').tmpdir(), 'celeris-landing-tests'));
+fs.mkdirSync(artifacts, { recursive: true });
+const mime = {'.html':'text/html','.js':'text/javascript','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.woff2':'font/woff2'};
+const server = http.createServer((request, response) => {
+  let file;
+  try { file = path.resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname)); }
+  catch { response.writeHead(400).end(); return; }
+  if (file !== root && !file.startsWith(root + path.sep)) { response.writeHead(403).end(); return; }
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
+  if (!fs.existsSync(file)) { response.writeHead(404).end(); return; }
+  response.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
+  fs.createReadStream(file).pipe(response);
+});
+const activeStep = page => page.locator('[data-step][aria-selected="true"]').getAttribute('data-step');
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const url = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/`;
+  const browser = await chromium.launch({headless:true, ...(process.env.CHROMIUM_PATH ? {executablePath:process.env.CHROMIUM_PATH} : {})});
+  const errors = [], requests = [];
+  try {
+    const page = await browser.newPage({viewport:{width:1440,height:1000}});
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
+    page.on('request', request => requests.push(request.url()));
+    await page.goto(url);
+    await page.waitForSelector('[data-render="ready"]', {timeout:30000});
+    assert.equal(await activeStep(page), 'task');
+
+    // Six-step workflow and keyboard navigation.
+    const workflow = [
+      ['task','TASK INSTRUCTION'],['policy','ON-PREMISES POLICY'],['review','REVIEW & VALIDATION'],
+      ['execute','LOCAL EXECUTION'],['verify','COMPLETION CHECK'],['log','LOCAL RECORD']
+    ];
+    for (const [step, title] of workflow) {
+      await page.locator(`[data-step="${step}"]`).click();
+      assert.equal(await activeStep(page), step);
+      assert.equal((await page.locator('#panel-stage').textContent()).trim(), title);
+      assert.ok((await page.locator('#workflow-content').innerText()).length > 10);
+    }
+    await page.locator('#tab-task').focus();
+    await page.keyboard.press('ArrowDown'); assert.equal(await activeStep(page), 'policy');
+    await page.keyboard.press('End'); assert.equal(await activeStep(page), 'log');
+    await page.keyboard.press('Home'); assert.equal(await activeStep(page), 'task');
+    await page.keyboard.press('ArrowUp'); assert.equal(await activeStep(page), 'log');
+
+    // Copy control.
+    await page.locator('[data-copy-code]').click();
+    assert.equal(await page.locator('[data-copy-code]').textContent(), 'Copied');
+    await page.waitForTimeout(1700);
+    assert.equal(await page.locator('[data-copy-code]').textContent(), 'Copy');
+
+    // 3D pause control.
+    const play = page.locator('.hero-art .scene-play');
+    assert.equal(await play.isDisabled(), false);
+    const before = await play.getAttribute('aria-pressed');
+    await play.click();
+    assert.notEqual(await play.getAttribute('aria-pressed'), before);
+    await play.click();
+
+    // FAQ and local pilot brief.
+    await page.locator('#questions details').first().locator('summary').click();
+    assert.equal(await page.locator('#questions details').first().evaluate(el => el.open), true);
+    await page.locator('[data-open-brief]').first().click();
+    assert.equal(await page.locator('dialog').evaluate(el => el.open), true);
+    await page.keyboard.press('Escape');
+    assert.equal(await page.locator('dialog').evaluate(el => el.open), false);
+
+    // Content sections are present and labelled.
+    for (const selector of ['#platform','#cell','.cx-feature-grid','.cx-shared-panel','.cx-build-section','#technology','#controls','.cx-security-section','#applications','#questions','#pilot']) {
+      assert.ok(await page.locator(selector).count() === 1, `Expected one ${selector}`);
+    }
+
+    // Responsive layout and control sizes.
+    for (const width of [1440,1100,900,820,700,390,320]) {
+      await page.setViewportSize({width,height:1000});
+      await page.waitForTimeout(120);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
+      for (const selector of ['[data-copy-code]','.hero-art .scene-play']) {
+        const box = await page.locator(selector).boundingBox();
+        assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
+      }
+    }
+    await page.setViewportSize({width:390,height:900});
+    await page.locator('.menu-toggle').click();
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
+    assert.ok(await page.locator('#main-nav').evaluate(el => el.classList.contains('open')));
+    await page.locator('#main-nav a[href="#cell"]').click();
+    assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
+
+    // Reduced motion keeps a still 3D view and disables the motion control.
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForFunction(()=>document.querySelector('.hero-art .scene-play')?.disabled===true);
+    await page.emulateMedia({reducedMotion:'no-preference'});
+
+    // No JavaScript: static workcell and CSS-only mobile navigation.
+    const noJs = await browser.newContext({viewport:{width:390,height:900}, javaScriptEnabled:false});
+    const fallback = await noJs.newPage();
+    await fallback.goto(url);
+    assert.equal(await fallback.locator('[data-factory-scene]').getAttribute('data-render'), 'fallback');
+    assert.equal(await fallback.locator('.factory-fallback').evaluate(el => el.complete && el.naturalWidth > 0), true);
+    assert.equal(await fallback.locator('#main-nav').evaluate(el => getComputedStyle(el).display), 'flex');
+    assert.equal(await fallback.locator('.menu-toggle').evaluate(el => getComputedStyle(el).display), 'none');
+    assert.match(await fallback.locator('#workflow-content').innerText(), /Place the component in the fixture/);
+    assert.ok(await fallback.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await noJs.close();
+
+    assert.deepEqual(errors, [], 'No uncaught page exceptions');
+    assert.ok(requests.every(request => request.startsWith(url)), 'No remote runtime dependencies');
+    console.log('PASS: six workflow steps, keyboard navigation, copy control, 3D controls, FAQ, pilot dialog, new content sections, responsive widths, mobile menu, reduced motion, and no-JS fallback.');
+    console.log('Artifacts:', artifacts);
+  } finally { await browser.close(); server.close(); }
+})().catch(error => { console.error(error); server.close(); process.exitCode = 1; });
