@@ -35,6 +35,26 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.goto(url);
     await page.waitForSelector('[data-render="ready"]', {timeout:30000});
     assert.equal(await activeStep(page), 'task');
+    assert.equal(await page.locator('#hero-signal').count(), 1);
+    assert.equal(await page.locator('[data-hero-rotator] .active').count(), 1);
+    assert.ok(await page.locator('.light-sections').count() >= 2);
+    assert.equal(await page.locator('.platform-sky .factory-scene').count(), 1);
+    assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(5, 5, 5)');
+    assert.ok((await page.locator('.cx-feature-grid').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
+    assert.ok((await page.locator('.cx-final-inner').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
+    const firstWord = await page.locator('[data-hero-rotator] .active').textContent();
+    await page.waitForTimeout(2900);
+    assert.notEqual(await page.locator('[data-hero-rotator] .active').textContent(), firstWord);
+    const signal = await page.evaluate(() => {
+      const canvas = document.querySelector('#hero-signal');
+      const context = canvas.getContext('2d');
+      const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
+      let painted = 0;
+      for (let i = 3; i < data.length; i += 404) if (data[i] > 0) painted++;
+      return { width: canvas.width, height: canvas.height, painted };
+    });
+    assert.ok(signal.width > 0 && signal.height > 0 && signal.painted > 10, 'hero animation should paint the canvas');
 
     // Six-step workflow and keyboard navigation.
     const workflow = [
@@ -59,8 +79,9 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.waitForTimeout(1700);
     assert.equal(await page.locator('[data-copy-code]').textContent(), 'Copy');
 
-    // 3D pause control.
-    const play = page.locator('.hero-art .scene-play');
+    // 3D pause control in the sky-framed demo.
+    await page.locator('.platform-sky').scrollIntoViewIfNeeded();
+    const play = page.locator('.platform-sky .scene-play');
     assert.equal(await play.isDisabled(), false);
     const before = await play.getAttribute('aria-pressed');
     await play.click();
@@ -85,7 +106,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
       await page.setViewportSize({width,height:1000});
       await page.waitForTimeout(120);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `No horizontal overflow at ${width}px`);
-      for (const selector of ['[data-copy-code]','.hero-art .scene-play']) {
+      for (const selector of ['[data-copy-code]','.platform-sky .scene-play']) {
         const box = await page.locator(selector).boundingBox();
         assert.ok(box.width >= 44 && box.height >= 40, `${selector} target at ${width}px`);
       }
@@ -99,7 +120,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
 
     // Reduced motion keeps a still 3D view and disables the motion control.
     await page.emulateMedia({reducedMotion:'reduce'});
-    await page.waitForFunction(()=>document.querySelector('.hero-art .scene-play')?.disabled===true);
+    await page.waitForFunction(()=>document.querySelector('.platform-sky .scene-play')?.disabled===true);
     await page.emulateMedia({reducedMotion:'no-preference'});
 
     // No JavaScript: static workcell and CSS-only mobile navigation.

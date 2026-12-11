@@ -8,12 +8,13 @@ self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. I
 package installation, application server, database, or API keys are required.
 
 The landing page borrows the public composio.dev information architecture and
-direct, benefit-led copy style: an announcement bar, a product-led hero, a
-six-step workflow demo, a cell-integration strip, three proof cards, a shared
-workflow panel, a readable-policy build section, a factory architecture, a
-governance grid, a long FAQ, a closing pilot CTA, and a multi-column footer.
-No Composio copy, branding, logos, screenshots, or other assets are used. The
-AMP1 positioning, validation stage, and all claims remain Celeris-specific.
+direct, benefit-led copy style: a blue announcement bar, a black animated hero,
+a white content canvas with blue-sky framed product panels, a six-step workflow
+demo, a cell-integration strip, three proof cards, a shared workflow panel, a
+readable-policy build section, a factory architecture, a governance grid, a
+long FAQ, a closing pilot CTA, and a multi-column footer. No Composio copy,
+branding, logos, screenshots, or other assets are used. The AMP1 positioning,
+validation stage, and all claims remain Celeris-specific.
 
 ## Run locally
 
@@ -83,11 +84,14 @@ Celeris website assets; no Odin demonstration footage or credentials are reused.
 ## Design system
 
 The shared specification is [DESIGN.md](../DESIGN.md), based on the Composio
-design from getdesign.md: near-black canvas, subtle dark panels, compact buttons,
-and a single electric-blue accent. Celeris retains Helvetica and its 3D workcell.
+design from getdesign.md: a black hero, electric-blue accents, compact buttons,
+and a white post-hero canvas with blue-sky frames. Celeris retains Helvetica and
+its 3D workcell; the pitch keeps the darker Composio treatment.
 `composio-tokens.css` contains the exported reference tokens; `design-tokens.css`
-maps them to existing components, and `composio.css` applies the shared theme. `styles.css` defines shared
-components and the browser pitch; `landing.css` defines the landing layout.
+maps them to existing components, and `composio.css` applies the dark shared
+theme used by the pitch. `light.css` applies the landing-only white content
+theme and blue-sky frames; the landing hero remains black. `styles.css` defines
+shared components and the browser pitch; `landing.css` defines the landing layout.
 Helvetica Neue / Helvetica uses installed system fonts, with Arial and sans-serif
 fallbacks. Code samples use the system monospace font.
 The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
@@ -96,7 +100,11 @@ fills and strokes, with no global grayscale filter.
 `story.css` and `story.js` style and enhance the added content sections,
 including the six-step workflow, integration cards, proof cards, shared
 workflow panel, on-premises boundary, build section, governance grid, final
-CTA, and footer. `motion.css` and `motion.js` provide section entrances. Both the landing hero
+CTA, and footer. `light.css` switches the landing content to white sections
+with blue-sky frames while keeping the black hero and the dark pitch separate.
+`hero-signal.js` paints an original blue/green pixel-ribbon hero animation and
+rotates the highlighted phrase; it pauses offscreen and respects reduced motion.
+`motion.css` and `motion.js` provide section entrances. Both the landing hero
 and pitch opening use the shared `factory-3d.js` workcell and `factory-3d.css`;
 `pitch/workcell.css` fits it to the presentation stage:
 
@@ -136,9 +144,10 @@ CHROMIUM_PATH=/absolute/path/to/chromium \
 node tests/website-landing.cjs
 ```
 
-The landing suite checks the six workflow steps, keyboard navigation, policy
-copy, 3D controls, responsive widths, mobile navigation, reduced motion, the
-no-JavaScript navigation fallback, and the static workcell fallback.
+The landing suite checks the animated hero canvas and rotating phrase, the white
+section canvas and blue-sky frames, the six workflow steps, keyboard navigation,
+policy copy, 3D controls, responsive widths, mobile navigation, reduced motion,
+the no-JavaScript navigation fallback, and the static workcell fallback.
 
 `PLAYWRIGHT_PATH` and `CHROMIUM_PATH` can be omitted when the package and its
 matching browser are available normally. `ARTIFACTS_DIR` selects screenshot
