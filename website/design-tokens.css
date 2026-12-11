@@ -26,19 +26,19 @@
   --cr-color-semantic-overlay: #000000;
 
   /* Font families */
-  --cr-font-display-xl: Geist, Arial, sans-serif;
-  --cr-font-display-lg: Geist, Arial, sans-serif;
-  --cr-font-display-md: Geist, Arial, sans-serif;
-  --cr-font-headline: Geist, Arial, sans-serif;
-  --cr-font-card-title: Geist, Arial, sans-serif;
-  --cr-font-subhead: Geist, Arial, sans-serif;
-  --cr-font-body-lg: Geist, Arial, sans-serif;
-  --cr-font-body: Geist, Arial, sans-serif;
-  --cr-font-body-sm: Geist, Arial, sans-serif;
-  --cr-font-caption: Geist, Arial, sans-serif;
-  --cr-font-button: Geist, Arial, sans-serif;
-  --cr-font-eyebrow: "Geist Mono", ui-monospace, monospace;
-  --cr-font-mono: "Geist Mono", ui-monospace, monospace;
+  --cr-font-display-xl: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-display-lg: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-display-md: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-headline: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-card-title: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-subhead: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-body-lg: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-body-sm: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-caption: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-button: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --cr-font-eyebrow: ui-monospace, monospace;
+  --cr-font-mono: ui-monospace, monospace;
 
   /* Type scale */
   --cr-text-display-xl: 48px;

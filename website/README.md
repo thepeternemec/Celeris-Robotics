@@ -70,8 +70,8 @@ The shared specification is [DESIGN.md](../DESIGN.md), adapted from the supplied
 [Vercel reference](../DESIGN-vercel.md) for a fully black-and-white Celeris site.
 `design-tokens.css` contains the monochrome tokens; `styles.css` defines shared
 components and the browser pitch; `landing.css` defines the landing layout.
-Geist Sans and Geist Mono are self-hosted variable WOFF2 fonts from Vercel's
-`geist` 1.9.2 package, under the included SIL Open Font License in `assets/`.
+Helvetica Neue / Helvetica uses installed system fonts, with Arial and sans-serif
+fallbacks. Code samples use the system monospace font.
 The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
 fills and strokes, with no global grayscale filter.
 
@@ -121,3 +121,7 @@ The shared renderer uses an alpha canvas and a transparent shadow-catching groun
 so the larger model blends into the page. The rear robot has a socket driver
 and an illustrative approach, bolt-tightening, and retract cycle on the part placed by the first robot. The rear arm waits until placement and
 primary-arm clearance before approaching the shared fixture.
+
+`typography.css` applies Helvetica Neue / Helvetica with Arial and generic sans-serif
+fallbacks. It uses installed system fonts, with larger headings and body copy on
+both landing and pitch; no licensed Helvetica font files are redistributed.

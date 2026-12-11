@@ -1,0 +1,36 @@
+/* Helvetica-led typography, using the platform's installed font and a portable fallback. */
+:root{--body:"Helvetica Neue",Helvetica,Arial,sans-serif;--display:"Helvetica Neue",Helvetica,Arial,sans-serif}
+body{font-family:var(--body);font-size:18px}
+.brand .brand-wordmark{font-family:var(--body);font-size:22px;font-weight:600;letter-spacing:-.04em}
+.eyebrow,.micro,.scene-top,.motion-stages,.product-code-label,.factory-boundary-label>span{font-family:var(--body)}
+.eyebrow{font-size:13px;letter-spacing:.07em}.micro{font-size:13px}
+.button{font-size:17px}.text-link{font-size:16px}
+.landing-page .hero h1{font-size:64px;line-height:1.04;letter-spacing:-.05em}
+.landing-page .hero-intro{font-size:20px;line-height:1.6}
+.landing-page .hero-benchmark-note{font-size:14px;line-height:1.65}
+.landing-page .hero-benchmark-note strong{font-size:16px}
+.landing-page .site-header nav{font-size:14px}.landing-page .header-cta{font-size:14px}
+.landing-page h2,.landing-page .section-heading h2,.landing-page .performance h2{font-size:42px;line-height:1.15}
+.landing-page .pilot h2{font-size:48px}
+.landing-page .section-heading>p,.landing-page .performance-copy>p:not(.eyebrow),.landing-page .pilot>div>p:not(.eyebrow){font-size:19px;line-height:1.65}
+.landing-page .commercialization-grid h3,.landing-page .principles-grid h3{font-size:26px}
+.landing-page .commercialization-grid p,.landing-page .principles-grid p:not(.eyebrow),.landing-page .validation-plan>p,.landing-page .architecture-block p{font-size:18px;line-height:1.65}
+.landing-page .commercialization-grid .micro,.landing-page .section-heading .eyebrow,.landing-page .principles-grid>.eyebrow{font-size:12px}
+.landing-page .use-case-outcome h4{font-size:16px}.landing-page .use-case-scope,.landing-page .commercialization-links p{font-size:15px}
+.landing-page .workflow-tabs button strong{font-size:21px}.landing-page .workflow-tabs button small{font-size:15px}
+.landing-page .instruction,.landing-page .review-row{font-size:16px}.landing-page .panel-foot{font-size:14px}
+.landing-page .architecture-block h3{font-size:28px}.landing-page .research-note p{font-size:16px}
+.landing-page .faq-list summary{font-size:25px}.landing-page .faq-list details p{font-size:18px}
+.landing-page .pilot-checklist p{font-size:18px}.landing-page .hero-foundations{font-size:14px}
+.landing-page .benchmark-scope{font-size:14px}.landing-page .speed-metric-label{font-size:18px}.landing-page .speed-bar-label{font-size:16px}
+.landing-page .footer-bottom{font-size:13px}.landing-page .footer-top>a:last-child,.landing-page .footer-top>span{font-size:15px}
+.pitch-page .slide h1{font-size:72px}.pitch-page .slide h2,.pitch-page .slide-product h2,.pitch-page .performance-slide h2{font-size:60px}
+.pitch-page .slide-lead{font-size:19px;line-height:1.55}.pitch-page .slide-column p,.pitch-page .pitch-flow p,.pitch-page .research-visual p,.pitch-page .milestone-grid p{font-size:16px;line-height:1.55}
+.pitch-page .slide-column h3,.pitch-page .pitch-flow h3,.pitch-page .milestone-grid h3{font-size:24px}
+.pitch-page .slide-fine{font-size:14px;line-height:1.5}.pitch-page .slide .eyebrow,.pitch-page .slide-column .micro,.pitch-page .milestone-grid .micro{font-size:12px}
+.pitch-page .pitch-source{font-size:15px}
+@media(max-width:1100px){.landing-page .brand-wordmark{font-size:20px}.landing-page .site-header nav{font-size:13px}.landing-page .hero h1{font-size:56px}.landing-page .hero-intro{font-size:18px}.pitch-page .slide h1{font-size:64px}.pitch-page .slide h2,.pitch-page .slide-product h2,.pitch-page .performance-slide h2{font-size:50px}}
+@media(max-width:820px){.landing-page .section-space{padding-block:80px}.landing-page .hero h1{font-size:60px}.pitch-page .slide h1{font-size:56px}.pitch-page .slide h2,.pitch-page .slide-product h2,.pitch-page .performance-slide h2{font-size:44px}.pitch-page .slide-lead{font-size:18px}.pitch-page .slide-columns{grid-template-columns:1fr}.pitch-page .slide-column p{max-width:none}}
+@media(max-width:600px){.landing-page .hero h1{font-size:52px}.landing-page .hero-intro{font-size:18px}.landing-page .hero-benchmark-note{font-size:13px}.landing-page .hero-benchmark-note strong{font-size:15px}.landing-page .hero-actions .button,.landing-page .hero-actions .text-link{font-size:16px}.landing-page h2,.landing-page .section-heading h2,.landing-page .performance h2{font-size:38px}.landing-page .pilot h2{font-size:42px}.landing-page .section-heading>p,.landing-page .performance-copy>p:not(.eyebrow),.landing-page .pilot>div>p:not(.eyebrow){font-size:18px}.landing-page .faq-list summary{font-size:23px}.landing-page .commercialization-grid h3,.landing-page .principles-grid h3{font-size:25px}.pitch-page .slide h1{font-size:50px}.pitch-page .slide h2,.pitch-page .slide-product h2,.pitch-page .performance-slide h2{font-size:40px}.pitch-page .brand .brand-wordmark{font-size:16px}}
+@media(max-width:360px){.landing-page .hero h1{font-size:46px}.brand .brand-wordmark{font-size:18px}}
+@media print{.pitch-page .slide h1{font-size:46pt}.pitch-page .slide h2,.pitch-page .slide-product h2,.pitch-page .performance-slide h2{font-size:34pt}.pitch-page .slide-lead{font-size:12pt}.pitch-page .slide-column p,.pitch-page .pitch-flow p,.pitch-page .research-visual p,.pitch-page .milestone-grid p{font-size:10pt}.pitch-page .slide-fine{font-size:8pt}.pitch-page .slide .eyebrow,.pitch-page .slide-column .micro,.pitch-page .milestone-grid .micro{font-size:8pt}}

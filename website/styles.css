@@ -1,10 +1,8 @@
 @import url('/design-tokens.css');
-@font-face{font-family:Geist;src:url('/assets/geist-sans-variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url('/assets/geist-mono-variable.woff2') format('woff2');font-weight:100 900;font-display:swap}
 :root{
   --blue:var(--cr-color-canvas);--deep:var(--cr-color-surface-1);--ink:var(--cr-color-ink);
   --mint:var(--cr-color-primary);--paper:var(--cr-color-surface-2);--line:var(--cr-color-hairline);
-  --muted:var(--cr-color-ink-subtle);--body:Geist,Arial,sans-serif;--display:Geist,Arial,sans-serif;
+  --muted:var(--cr-color-ink-subtle);--body:"Helvetica Neue",Helvetica,Arial,sans-serif;--display:"Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:104px}
@@ -17,8 +15,8 @@ h2{font-size:32px;line-height:1.25}h3{font-size:24px;letter-spacing:-.025em;line
 button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--mint);outline-offset:5px}
 ::selection{background:var(--mint);color:var(--deep)}[hidden]{display:none!important}
 .brand{display:inline-flex;flex-shrink:0;color:var(--ink)}
-.brand .brand-wordmark{display:block;white-space:nowrap;font:600 20px/1.2 Geist,Arial,sans-serif;letter-spacing:-.045em}
-.eyebrow,.micro{font-family:"Geist Mono",ui-monospace,monospace;font-weight:500;font-size:12px;line-height:1.5;letter-spacing:.08em}
+.brand .brand-wordmark{display:block;white-space:nowrap;font:600 20px/1.2 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.045em}
+.eyebrow,.micro{font-family:ui-monospace,monospace;font-weight:500;font-size:12px;line-height:1.5;letter-spacing:.08em}
 .eyebrow{color:var(--mint);margin-bottom:24px}.micro{color:var(--muted)}
 .mint-text,.blue-text,.muted{color:var(--mint)}
 .button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:13px 20px;border:1px solid transparent;border-radius:100px;font-size:16px;font-weight:500;line-height:1.4;white-space:nowrap;transition:background .18s,border-color .18s}
@@ -28,7 +26,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,
 .text-link:after{content:'↗';font-size:18px;line-height:1}.text-link:hover{border-color:var(--mint)}
 .hero-actions{display:flex;align-items:center;flex-wrap:wrap;gap:24px;margin-top:32px}
 .skip{position:fixed;top:-100px;left:20px;z-index:200;background:var(--mint);color:var(--deep);padding:12px 20px;border-radius:8px}.skip:focus{top:12px}
-.code-block{font:400 13px/1.85 "Geist Mono",ui-monospace,SFMono-Regular,Consolas,monospace;background:#fafafa;color:var(--ink);padding:24px;overflow-x:auto;white-space:pre;margin:0;border:1px solid #ebebeb;border-radius:8px}
+.code-block{font:400 13px/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;background:#fafafa;color:var(--ink);padding:24px;overflow-x:auto;white-space:pre;margin:0;border:1px solid #ebebeb;border-radius:8px}
 .code-muted{color:#666666}.code-green{color:var(--mint)}.code-blue{color:#171717}
 .speed-metric{font:600 112px/1 var(--display);letter-spacing:-.07em;color:var(--mint);font-variant-numeric:tabular-nums}
 .speed-metric>span{font-size:.64em;letter-spacing:-.04em}.speed-metric-label{font-size:16px;color:var(--cr-color-ink-muted);margin-top:12px}

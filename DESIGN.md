@@ -8,7 +8,7 @@ Use near-white `#fafafa` as the page canvas, white `#ffffff` cards, and near-bla
 
 ## Typography
 
-Self-host Geist Sans and Geist Mono with the included SIL Open Font License. Geist Sans sets all prose, headings, controls and the single-line CELERIS ROBOTICS wordmark. Headings use weight 600 with tight tracking, buttons and labels 500, body 400. Hero type is 48px / 1 with -2.4px tracking; section headings 32px / 1.25 with -1.28px tracking. Browser presentation headlines retain a larger scale to suit the stage. Use Geist Mono for code and uppercase technical eyebrows. Body is 16px / 1.5–1.7; supporting text 14px; captions 12px. Keep functional labels readable on mobile.
+Use the installed Helvetica Neue / Helvetica family, with Arial and sans-serif fallbacks. Helvetica sets prose, headings, controls and the single-line CELERIS ROBOTICS wordmark. Headings use weight 600 with tight tracking, buttons and labels 500, body 400. Hero type is 64px on desktop and 52px on mobile; section headings are 42px on desktop and 38px on mobile. Browser presentation headlines retain a larger scale to suit the stage. Use Helvetica for technical eyebrows and system monospace for code. Body is 18–20px / 1.55–1.65; supporting text 15–16px; captions 13–14px. Keep functional labels readable on mobile.
 
 ## Layout and components
 
