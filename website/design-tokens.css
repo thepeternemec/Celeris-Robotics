@@ -1,29 +1,30 @@
-/* Design tokens from DESIGN.md. Adapted from the user-provided DESIGN-vercel.md for a fully monochrome site. Follow DESIGN.md for how to use them. */
+@import url('/composio-tokens.css');
+/* Design tokens from DESIGN.md. Component aliases for the exported Composio palette; Helvetica retained by request. Follow DESIGN.md for how to use them. */
 :root {
   /* Colors */
-  --cr-color-primary: #171717;
-  --cr-color-on-primary: #ffffff;
-  --cr-color-primary-hover: #333333;
-  --cr-color-primary-focus: #171717;
-  --cr-color-ink: #171717;
-  --cr-color-ink-muted: #4d4d4d;
-  --cr-color-ink-subtle: #666666;
-  --cr-color-ink-tertiary: #737373;
-  --cr-color-canvas: #fafafa;
-  --cr-color-surface-1: #ffffff;
-  --cr-color-surface-2: #f5f5f5;
-  --cr-color-surface-3: #eeeeee;
-  --cr-color-surface-4: #e5e5e5;
-  --cr-color-hairline: #ebebeb;
-  --cr-color-hairline-strong: #d4d4d4;
-  --cr-color-hairline-tertiary: #a3a3a3;
-  --cr-color-inverse-canvas: #171717;
-  --cr-color-inverse-surface-1: #262626;
-  --cr-color-inverse-surface-2: #333333;
-  --cr-color-inverse-ink: #ffffff;
-  --cr-color-brand-secure: #525252;
-  --cr-color-semantic-success: #171717;
-  --cr-color-semantic-overlay: #000000;
+  --cr-color-primary: var(--co-color-primary);
+  --cr-color-on-primary: var(--co-color-on-primary);
+  --cr-color-primary-hover: var(--co-color-primary-active);
+  --cr-color-primary-focus: var(--co-color-primary-glow);
+  --cr-color-ink: var(--co-color-ink);
+  --cr-color-ink-muted: var(--co-color-body);
+  --cr-color-ink-subtle: var(--co-color-body);
+  --cr-color-ink-tertiary: var(--co-color-muted);
+  --cr-color-canvas: var(--co-color-canvas);
+  --cr-color-surface-1: var(--co-color-surface-card);
+  --cr-color-surface-2: var(--co-color-surface-card-elevated);
+  --cr-color-surface-3: var(--co-color-surface-strong);
+  --cr-color-surface-4: var(--co-color-hairline-strong);
+  --cr-color-hairline: var(--co-color-hairline);
+  --cr-color-hairline-strong: var(--co-color-hairline-strong);
+  --cr-color-hairline-tertiary: var(--co-color-muted-soft);
+  --cr-color-inverse-canvas: var(--co-color-canvas-deep);
+  --cr-color-inverse-surface-1: var(--co-color-surface-card);
+  --cr-color-inverse-surface-2: var(--co-color-surface-card-elevated);
+  --cr-color-inverse-ink: var(--co-color-ink);
+  --cr-color-brand-secure: var(--co-color-body);
+  --cr-color-semantic-success: var(--co-color-ink);
+  --cr-color-semantic-overlay: var(--co-color-canvas-deep);
 
   /* Font families */
   --cr-font-display-xl: "Helvetica Neue", Helvetica, Arial, sans-serif;

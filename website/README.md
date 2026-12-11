@@ -66,9 +66,11 @@ Celeris website assets; no Odin demonstration footage or credentials are reused.
 
 ## Design system
 
-The shared specification is [DESIGN.md](../DESIGN.md), adapted from the supplied
-[Vercel reference](../DESIGN-vercel.md) for a fully black-and-white Celeris site.
-`design-tokens.css` contains the monochrome tokens; `styles.css` defines shared
+The shared specification is [DESIGN.md](../DESIGN.md), based on the Composio
+design from getdesign.md: near-black canvas, subtle dark panels, compact buttons,
+and a single electric-blue accent. Celeris retains Helvetica and its 3D workcell.
+`composio-tokens.css` contains the exported reference tokens; `design-tokens.css`
+maps them to existing components, and `composio.css` applies the shared theme. `styles.css` defines shared
 components and the browser pitch; `landing.css` defines the landing layout.
 Helvetica Neue / Helvetica uses installed system fonts, with Arial and sans-serif
 fallbacks. Code samples use the system monospace font.
