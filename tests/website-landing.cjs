@@ -104,9 +104,16 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('dialog').evaluate(el => el.open), false);
 
     // Content sections are present and labelled.
-    for (const selector of ['#platform','#cell','.cx-feature-section','.cx-shared-panel','#build','#technology','#controls','.cx-security-section','#applications','#questions','#pilot']) {
+    for (const selector of ['#platform','#cell','.cx-feature-section','.cx-shared-panel','#build','#technology','#controls','.cx-security-section','.cx-stack-section','#applications','#questions','#pilot']) {
       assert.ok(await page.locator(selector).count() === 1, `Expected one ${selector}`);
     }
+    assert.equal(await page.locator('.site-header .nav-item').count(), 3);
+    assert.equal(await page.locator('.cx-logo-cloud-row span').count(), 10);
+    assert.equal(await page.locator('.cx-demo-rail [role="tab"]').count(), 6);
+    assert.equal(await page.locator('.cx-integration-icon').count(), 6);
+    assert.equal(await page.locator('.cx-security-panels .cx-permission').count(), 2);
+    assert.equal(await page.locator('.cx-stack-tile').count(), 6);
+    assert.equal(await page.locator('.cx-governance-icon').count(), 6);
 
     // Responsive layout and control sizes.
     for (const width of [1440,1100,900,820,700,390,320]) {
@@ -122,6 +129,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     await page.locator('.menu-toggle').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'true');
     assert.ok(await page.locator('#main-nav').evaluate(el => el.classList.contains('open')));
+    await page.locator('.site-header .nav-item summary', {hasText:'Platform'}).click();
     await page.locator('#main-nav a[href="#cell"]').click();
     assert.equal(await page.locator('.menu-toggle').getAttribute('aria-expanded'), 'false');
 
