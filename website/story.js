@@ -1,5 +1,43 @@
 /* Landing-only enhancement: copy the illustrative policy without a backend. */
 (() => {
+
+  // Feature split: the accordion changes the product visual.
+  const featureSection = document.querySelector('[data-feature-section]');
+  if (featureSection) {
+    const tabs = [...featureSection.querySelectorAll('[data-feature-tab]')];
+    const panels = [...featureSection.querySelectorAll('[data-feature-panel]')];
+    const stage = featureSection.querySelector('#feature-stage');
+    function selectFeature(tab, focus = false) {
+      if (!tab) return;
+      const key = tab.dataset.featureTab;
+      tabs.forEach(item => {
+        const selected = item === tab;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-selected', String(selected));
+        item.tabIndex = selected ? 0 : -1;
+        const plus = item.querySelector('.cx-feature-plus');
+        if (plus) plus.textContent = selected ? '−' : '+';
+      });
+      panels.forEach(panel => { panel.hidden = panel.dataset.featurePanel !== key; });
+      if (stage) stage.setAttribute('aria-labelledby', 'feature-tab-' + key);
+      if (focus) tab.focus();
+    }
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectFeature(tab));
+      tab.addEventListener('keydown', event => {
+        let next = index;
+        if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        selectFeature(tabs[next], true);
+      });
+    });
+    selectFeature(tabs[0]);
+  }
+
   const button = document.querySelector('[data-copy-code]');
   if (!button) return;
   const legacyCopy = text => {

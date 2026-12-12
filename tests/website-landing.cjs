@@ -41,8 +41,15 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('.platform-sky .factory-scene').count(), 1);
     assert.equal(await page.locator('#cell').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert.equal(await page.locator('.hero-composio').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(5, 5, 5)');
-    assert.ok((await page.locator('.cx-feature-grid').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
+    assert.ok((await page.locator('.cx-feature-sky').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
     assert.ok((await page.locator('.cx-final-inner').evaluate(el => getComputedStyle(el).backgroundImage)).includes('gradient'));
+    await page.locator('[data-feature-tab="review"]').click();
+    assert.equal(await page.locator('[data-feature-panel="review"]').isVisible(), true);
+    assert.equal(await page.locator('[data-feature-panel="policy"]').isHidden(), true);
+    await page.locator('[data-feature-tab="runtime"]').click();
+    assert.equal(await page.locator('[data-feature-panel="runtime"]').isVisible(), true);
+    await page.locator('[data-feature-tab="policy"]').click();
+    assert.equal(await page.locator('[data-feature-panel="policy"]').isVisible(), true);
     const firstWord = await page.locator('[data-hero-rotator] .active').textContent();
     await page.waitForTimeout(2900);
     assert.notEqual(await page.locator('[data-hero-rotator] .active').textContent(), firstWord);
@@ -97,7 +104,7 @@ const activeStep = page => page.locator('[data-step][aria-selected="true"]').get
     assert.equal(await page.locator('dialog').evaluate(el => el.open), false);
 
     // Content sections are present and labelled.
-    for (const selector of ['#platform','#cell','.cx-feature-grid','.cx-shared-panel','.cx-build-section','#technology','#controls','.cx-security-section','#applications','#questions','#pilot']) {
+    for (const selector of ['#platform','#cell','.cx-feature-section','.cx-shared-panel','#build','#technology','#controls','.cx-security-section','#applications','#questions','#pilot']) {
       assert.ok(await page.locator(selector).count() === 1, `Expected one ${selector}`);
     }
 

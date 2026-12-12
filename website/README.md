@@ -7,6 +7,11 @@ This directory contains the production website, the eleven-slide browser pitch,
 self-hosted fonts, original SVG diagrams, and a real-time 3D factory workcell. It is a static site: no build step,
 package installation, application server, database, or API keys are required.
 
+The pitch is a designed deck, not a text outline: `pitch/pitch-deck.css` gives it
+a black vision slide, white story slides with blue-sky product panels, an
+illustrated benchmark, a three-stage factory flow, a dark three-panel product
+scene, use-case illustrations, a visual roadmap, and a blue-sky closing slide.
+
 The landing page borrows the public composio.dev information architecture and
 direct, benefit-led copy style: a blue announcement bar, a black animated hero,
 a white content canvas with blue-sky framed product panels, a six-step workflow
@@ -98,10 +103,13 @@ The wordmark remains CELERIS ROBOTICS on one line. Artwork uses authored neutral
 fills and strokes, with no global grayscale filter.
 
 `story.css` and `story.js` style and enhance the added content sections,
-including the six-step workflow, integration cards, proof cards, shared
-workflow panel, on-premises boundary, build section, governance grid, final
-CTA, and footer. `light.css` switches the landing content to white sections
-with blue-sky frames while keeping the black hero and the dark pitch separate.
+including the six-step workflow, integration cards, the feature split with a
+blue-sky policy window, the dark connected build scene, shared workflow panel,
+on-premises boundary, governance grid, final CTA, and footer. `light.css`
+switches the landing content to white sections with blue-sky frames while
+keeping the black hero and the dark pitch separate. `pitch/pitch-deck.css`
+applies the same visual language to the eleven-slide deck; the pitch keeps its
+navigation, speaker notes, overview, fullscreen, and print controls.
 `hero-signal.js` paints an original blue/green pixel-ribbon hero animation and
 rotates the highlighted phrase; it pauses offscreen and respects reduced motion.
 `motion.css` and `motion.js` provide section entrances. Both the landing hero
@@ -142,12 +150,19 @@ node tests/website-factory.cjs
 PLAYWRIGHT_PATH=/absolute/path/to/playwright \
 CHROMIUM_PATH=/absolute/path/to/chromium \
 node tests/website-landing.cjs
+
+PLAYWRIGHT_PATH=/absolute/path/to/playwright \
+CHROMIUM_PATH=/absolute/path/to/chromium \
+node tests/website-pitch.cjs
 ```
 
 The landing suite checks the animated hero canvas and rotating phrase, the white
-section canvas and blue-sky frames, the six workflow steps, keyboard navigation,
-policy copy, 3D controls, responsive widths, mobile navigation, reduced motion,
-the no-JavaScript navigation fallback, and the static workcell fallback.
+section canvas and blue-sky frames, the feature accordion, the dark build scene,
+policy copy, the six workflow steps, keyboard navigation, 3D controls, responsive
+widths, mobile navigation, reduced motion, the no-JavaScript navigation fallback,
+and the static workcell fallback. The pitch suite checks all eleven slides,
+slide fit at 1440×900, the overview, speaker notes, the 3D control, responsive
+widths, and the mobile slide.
 
 `PLAYWRIGHT_PATH` and `CHROMIUM_PATH` can be omitted when the package and its
 matching browser are available normally. `ARTIFACTS_DIR` selects screenshot
