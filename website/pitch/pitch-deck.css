@@ -7,6 +7,8 @@
 .p-slide-dark{background:#050505;color:#ffffff}
 .p-slide-sky{position:relative;overflow:hidden;background:radial-gradient(ellipse at 12% 10%,#ffffff 0,transparent 40%),radial-gradient(ellipse at 82% 0%,#73d5ff 0,transparent 55%),radial-gradient(ellipse at 50% 100%,#c8f2ff 0,transparent 60%),linear-gradient(135deg,#e5f9ff 0%,#a6e3ff 48%,#dff8ff 100%);color:#0f0f0f}
 .p-slide-sky:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffffcc 1.2px,transparent 1.2px);background-size:26px 26px;opacity:.35;pointer-events:none}
+.pitch-page .slide.p-slide-dark,.pitch-page .slide.p-hero-slide{background:#050505;color:#ffffff}
+.pitch-page .slide.p-slide-sky{background:radial-gradient(ellipse at 12% 10%,#ffffff 0,transparent 40%),radial-gradient(ellipse at 82% 0%,#73d5ff 0,transparent 55%),radial-gradient(ellipse at 50% 100%,#c8f2ff 0,transparent 60%),linear-gradient(135deg,#e5f9ff 0%,#a6e3ff 48%,#dff8ff 100%);color:#0f0f0f}
 .p-slide-sky>*{position:relative;z-index:1}
 .p-slide-top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px}
 .p-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;line-height:1.4;letter-spacing:.1em;color:#0007cd}
